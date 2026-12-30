@@ -80,3 +80,24 @@ export function useDb(): Db {
 
 export const nextId = (rows: { id: number }[]) => rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
 export const SHOP_NAME = SHOP.name;
+
+/** The price of an order at the printed MRP, from the current stock list. */
+export const orderTotal = (o: Order, stock: Item[]) => o.lines.reduce((n, l) => n + l.qty * (stock.find((i) => i.id === l.id)?.mrp ?? 0), 0);
+
+const PEOPLE: [string, string, string][] = [
+  ["Sunita Verma", "9876500066", "Nishatganj"], ["Arjun Mehta", "9876500077", "Jankipuram"], ["Farida Begum", "9876500088", "Aliganj"],
+  ["Rakesh Tiwari", "9876500099", "Mahanagar"], ["Pooja Singh", "9876500110", "Indira Nagar"], ["Vikram Rao", "9876500121", "Aliganj"],
+];
+
+/** Adds a made-up customer order, as if someone had just sent one from the shop site. */
+export function simulateOrder(): Order {
+  const person = PEOPLE[Math.floor(Math.random() * PEOPLE.length)];
+  const pool = db.stock.filter((i) => i.stock !== "out");
+  const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, 1 + Math.floor(Math.random() * 3));
+  const order: Order = {
+    id: nextId(db.orders), at: new Date().toISOString(), name: person[0], phone: person[1], area: person[2], status: "new",
+    lines: picks.map((i) => ({ id: i.id, brand: i.brand, qty: 1 + Math.floor(Math.random() * 2), rx: i.sched !== "otc" })),
+  };
+  update((d) => ({ ...d, orders: [order, ...d.orders] }));
+  return order;
+}

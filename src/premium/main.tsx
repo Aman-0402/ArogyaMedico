@@ -18,6 +18,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/hanken-grotesk";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import "../shared/pages.css";
 import "./premium.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

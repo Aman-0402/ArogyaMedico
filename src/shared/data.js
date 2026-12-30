@@ -13,6 +13,8 @@
  * copyright notices can be a legal offence (for example under 17 U.S.C. 1202 and similar laws). Third-party
  * libraries and images used here keep their own licenses.
  */
+import { DASHBOARD, SITEMAP } from "./sitemap.js";
+
 
 // Made-up details for a sample site. Replace every one with the real shop's before it goes live for them.
 // Brand names are invented. Generic names are real. Prices are sample MRPs, not a price list.
@@ -130,11 +132,12 @@ export const BRANCHES = [
 ];
 
 /** Every plan of the sample site: what the client gets and what it costs. Kept in step with the portfolio's plans. */
+const count = (id) => SITEMAP[id].length;
 export const LOOKS = [
-  { id: "starter", name: "Starter", price: "₹5,000", path: "starter/", blurb: "Three pages with every field the regulator asks for, the weekly stock list, a bottle in 3D, a counter QR code and WhatsApp.", pages: "3 pages" },
-  { id: "basic", name: "Basic", price: "₹12,000", path: "basic/", blurb: "A friendly shop site. Search the stock list, browse by kind, send a prescription photo on WhatsApp.", pages: "4 pages" },
-  { id: "business", name: "Business", price: "₹22,000", path: "business/", blurb: "A working dashboard: update stock weekly, handle orders, track expiry and the supplier record.", pages: "5 pages and an admin dashboard" },
-  { id: "premium", name: "Premium", price: "₹35,000 and up", path: "premium/", blurb: "Three branches, a generic-alternative finder, a hospital-style price table and a 3D hero.", pages: "5 pages, with 3D" },
+  { id: "starter", name: "Starter", price: "₹5,000", path: "starter/", blurb: "Five pages with every field the regulator asks for, the weekly stock list, a bottle in 3D, a printable counter notice and WhatsApp.", pages: `${count("starter")} pages` },
+  { id: "basic", name: "Basic", price: "₹12,000", path: "basic/", blurb: "A full shop site: search the stock list, order and send a prescription on WhatsApp, delivery check, refill calculator and help pages.", pages: `${count("basic")} pages` },
+  { id: "business", name: "Business", price: "₹22,000", path: "business/", blurb: "Nineteen pages and a working dashboard: today's numbers in charts, stock, orders, expiry, suppliers and refill reminders, on a phone too.", pages: `${count("business")} pages and a working dashboard` },
+  { id: "premium", name: "Premium", price: "₹35,000 and up", path: "premium/", blurb: "Everything, with 3D: three branches, a price table, a generic finder, customer accounts, order tracking and a group dashboard.", pages: `${count("premium")} pages, a group dashboard and 3D` },
 ];
 
 /** What every plan has, from the portfolio's price list. */
@@ -147,6 +150,10 @@ export const EVERY_PLAN = [
   "The source code is handed over to you",
 ];
 
+/** The pages of a plan as the plan guide lists them: [name, link, what it does]. */
+const pagesOf = (id) => SITEMAP[id].map((p) => [p.label, `#/${p.id}`, p.text]);
+const withDashboard = (id) => (DASHBOARD[id] ? [...pagesOf(id), [DASHBOARD[id].label, `#/${DASHBOARD[id].id}`, DASHBOARD[id].text]] : pagesOf(id));
+
 /**
  * @typedef {{ headline: string, for: string, facts: [string, string][], hosting: string, pages: [string, string, string][],
  *   includes: [string, string[]][], leaves: [string, string][], note: string, next: string | null }} Offer
@@ -158,82 +165,60 @@ export const EVERY_PLAN = [
  */
 export const PLAN_OFFER = {
   starter: {
-    headline: "A complete, rule-following pharmacy site in three pages.",
+    headline: "A complete, rule-following pharmacy site in five pages.",
     for: "A neighbourhood chemist who must show the licence, the pharmacist and the weekly stock online, and wants customers to find the shop and message on WhatsApp.",
-    facts: [["3 pages", "Home, Medicines, Shop and contact"], ["About 4 days", "From your details to a live site"], ["2 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
+    facts: [["5 pages", "Home, medicines, licence, visit and a counter notice"], ["About 4 days", "From your details to a live site"], ["2 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
     hosting: "Free hosting and a free web address such as yourshop.netlify.app.",
-    pages: [
-      ["Home", "#/", "Shop name, open or closed now, call, WhatsApp and directions, the licence and the pharmacist, and a preview of this week's stock."],
-      ["Medicines", "#/medicines", "The weekly stock list by kind, with strength, pack size, MRP and the date it was last updated."],
-      ["Shop and contact", "#/shop", "Opening hours, address, how to order, the counter QR code to print, and the rules the shop follows."],
-    ],
+    pages: pagesOf("starter"),
     includes: [
-      ["What the Uttar Pradesh rule asks for", ["Pharmacy name and drug licence numbers", "Licence holder and the address of the premises", "Pharmacist's name, registration number and picture", "Stock list with the date of the last update", "Website address and a QR code for the billing counter"]],
+      ["What the Uttar Pradesh rule asks for", ["Pharmacy name and drug licence numbers", "Licence holder and the address of the premises", "Pharmacist's name, registration number and picture", "Stock list updated every week, with the date", "The site address printed for the billing counter"]],
       ["What helps your customers", ["Open now or closed, with today's hours", "Call, WhatsApp and directions in one tap", "Prescription medicines clearly marked", "A list of rules in plain words"]],
-      ["What you also get", ["A medicine bottle in 3D on the home page, on wide screens", "A print-ready notice for the billing counter", "A short opening animation, once per visit", "Your logo, colours and the source code"]],
+      ["What you also get", ["A medicine bottle in 3D on the home page, on wide screens, with the licence on its label", "A print-ready notice for the billing counter with a QR code", "A short opening animation, once per visit", "Your logo, colours and a free web address"]],
     ],
-    leaves: [["Search and filter the stock list", "Basic"], ["An order list that opens WhatsApp", "Basic"], ["A dashboard to update stock yourself", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
-    note: "Starter has no dashboard, so the stock list is changed by us when you send the new list each week.",
+    leaves: [["Search and filter the stock list", "Basic"], ["An order list that opens WhatsApp", "Basic"], ["Prescription, delivery, refill and help pages", "Basic"], ["A dashboard to update stock yourself", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
+    note: "Starter has no dashboard, so we change the stock list when you send the new list each week.",
     next: "basic",
   },
   basic: {
-    headline: "Everything in Starter, and customers can search and order.",
-    for: "A chemist with a long stock list, where customers want to search a medicine and send an order list before they walk in.",
-    facts: [["Up to 6 pages", "This sample uses 4"], ["About 6 days", "From your details to a live site"], ["2 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
+    headline: "Everything in Starter, and customers can search, order and get help.",
+    for: "A chemist with a long stock list, where customers want to search a medicine, send an order list and a prescription, and find answers without calling.",
+    facts: [["10 to 12 pages", `This sample has ${count("basic")}`], ["About 8 days", "From your details to a live site"], ["3 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
     hosting: "Hosting is included for the first year. Your own domain is connected, bought in your name and paid by you.",
-    pages: [
-      ["Home", "#/", "A friendly front page, open or closed now, why customers can trust the shop, popular kinds of medicine."],
-      ["Medicines", "#/medicines", "Search by brand or generic name, filter by kind and by prescription, and add medicines to a list."],
-      ["Order", "#/order", "The list, your name and area, then one tap opens WhatsApp with the message ready. A prescription photo goes in the same chat."],
-      ["About and rules", "#/about", "The licence, the pharmacist, hours, the counter QR code and the rules the shop follows."],
-    ],
+    pages: pagesOf("basic"),
     includes: [
       ["Everything in Starter", ["All the fields the Uttar Pradesh rule asks for", "The weekly stock list with its update date", "Call, WhatsApp and directions"]],
-      ["What Basic adds", ["Search and filters on the stock list", "An order list with quantities", "A message built for WhatsApp, with no payment taken", "A short list of common questions"]],
-      ["What you also get", ["A pill strip in 3D on the home page, on wide screens", "Basic SEO so Google can read the site", "Your own domain connected", "Scroll animations that respect reduced motion"]],
+      ["What Basic adds", ["Search and filters on the stock list", "An order list with quantities that opens WhatsApp, with no payment taken", "A prescription page with a checklist before you send", "A delivery page that tells a customer whether you deliver to their area", "Counter services, medicine tips, a refill calculator and twelve answers", "A question form that opens WhatsApp"]],
+      ["What you also get", ["A pill strip in 3D on the home page, on wide screens", "Basic SEO so Google can read the site", "Your own domain connected", "A menu that groups the pages so nothing is buried"]],
     ],
-    leaves: [["A dashboard to update stock yourself", "Business"], ["Orders, suppliers and expiry records", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
+    leaves: [["A working dashboard with charts and a phone view", "Business"], ["Care pages and a monthly refill club", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
     note: "",
     next: "business",
   },
   business: {
-    headline: "Everything in Basic, and a dashboard that runs the shop's records.",
-    for: "A busy chemist who wants to update stock, handle orders and keep the supplier and expiry records without calling a developer.",
-    facts: [["Up to 10 pages", "This sample has 5 and a dashboard"], ["About 14 days", "From your details to a live site"], ["3 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
+    headline: "Everything in Basic, nineteen pages, and a dashboard that runs the shop's records.",
+    for: "A busy chemist who wants to update stock, handle orders and keep the supplier and expiry records without calling a developer, and to see the day at a glance on a phone.",
+    facts: [["15 or more pages", `This sample has ${count("business")} and a dashboard`], ["About 16 days", "From your details to a live site"], ["4 rounds of changes", "While the site is being built"], ["3 months of support", "Free fixes and small corrections after delivery"]],
     hosting: "Hosting is included for the first year. Your own domain is connected, bought in your name and paid by you.",
-    pages: [
-      ["Home", "#/", "Search first. A freshness note tells customers how recent the stock list is."],
-      ["Medicines", "#/medicines", "Live stock from the dashboard, with search, filters and an order list."],
-      ["Order", "#/order", "The list and a WhatsApp message with the customer's name and area."],
-      ["Licence and rules", "#/rules", "The licence, the pharmacist, the counter QR code and the rules."],
-      ["Contact", "#/contact", "Hours, address and a question form that opens WhatsApp."],
-      ["Shop dashboard", "#/admin", "Login for the owner. Sample login: admin and arogya123."],
-    ],
+    pages: withDashboard("business"),
     includes: [
-      ["Everything in Basic", ["Search, filters and the order list", "All the fields the Uttar Pradesh rule asks for", "Call, WhatsApp and directions"]],
-      ["What Business adds", ["Update each medicine's stock and price from a dashboard", "See every order request and mark it done", "A supplier record that stores only the last four digits of an ID", "Expiry watch and refill reminders", "A banner that warns when the weekly update is late"]],
-      ["What you also get", ["Light and clear admin screens for any screen size", "Data kept in the browser for this sample, and a reset button", "Full SEO set up, visitor statistics set up"]],
+      ["Everything in Basic", ["All twelve pages, search, filters and the order list", "Prescription, delivery, refill, tips and questions", "All the fields the Uttar Pradesh rule asks for"]],
+      ["What Business adds", ["A working dashboard: today's numbers in charts, stock, orders, expiry watch, supplier record and refill reminders", "The dashboard on a phone, with a preview of how it looks there", "A sample day shown step by step, so staff learn it in minutes", "Four care pages, a monthly refill club, privacy and returns pages", "A banner that warns when the weekly update is late"]],
+      ["What you also get", ["A 3D stock chart on the home page, on wide screens", "Admin screens that fit any screen size", "Data kept in the browser for this sample, and a reset button", "Full SEO set up, visitor statistics set up"]],
     ],
-    leaves: [["Three branches, each with its own licence", "Premium"], ["A price table with MRP, price to patient and purchase price", "Premium"], ["A generic alternative finder", "Premium"], ["Custom 3D scenes", "Premium"]],
-    note: "In this sample the dashboard keeps its data in your browser only. A real shop gets a database behind it.",
+    leaves: [["Three branches, each with its own licence", "Premium"], ["A price table with MRP, price to patient and purchase price", "Premium"], ["A generic alternative finder", "Premium"], ["Customer accounts and order tracking", "Premium"], ["A group dashboard across branches", "Premium"]],
+    note: "In this sample the dashboard keeps its data in your browser only, and the charts use made-up numbers plus whatever you change. A real shop gets a database behind it.",
     next: "premium",
   },
   premium: {
-    headline: "Everything in Business, for a shop with several branches.",
-    for: "A chemist group, or a hospital pharmacy, that needs one licence and one pharmacist shown per branch and the price columns a hospital pharmacy must list.",
-    facts: [["Up to 20 pages", "This sample uses 5"], ["About 25 days", "From your details to a live site"], ["5 rounds of changes", "While the site is being built"], ["6 months of support", "Free fixes and small corrections after delivery"]],
+    headline: "Everything in Business, for a shop group that wants it all, with 3D.",
+    for: "A chemist group, or a hospital pharmacy, that needs one licence and one pharmacist shown per branch, the price columns a hospital pharmacy must list, and one screen that shows every branch.",
+    facts: [["As many pages as you need", `This sample has ${count("premium")} and a group dashboard`], ["About 30 days", "From your details to a live site"], ["5 rounds of changes", "While the site is being built"], ["6 months of support", "Free fixes and small corrections after delivery"]],
     hosting: "Hosting is included for the first year. Your own domain is connected, bought in your name and paid by you.",
-    pages: [
-      ["Home", "#/", "A 3D hero, a search box and the branches at a glance."],
-      ["Price list", "#/prices", "Brand, generic name, MRP, price to patient and purchase price, with sorting."],
-      ["Generic finder", "#/generic", "Pick a brand and see the same medicine and strength from other makers, cheapest first."],
-      ["Branches", "#/branches", "Each branch with its address, hours, licence and registered pharmacist."],
-      ["Licences and rules", "#/rules", "Every licence and the rules the group follows."],
-    ],
+    pages: withDashboard("premium"),
     includes: [
-      ["Everything in Business", ["The dashboard, orders, supplier record and expiry watch", "Search, filters and the order list", "All the fields the Uttar Pradesh rule asks for"]],
-      ["What Premium adds", ["Three branches, each with its own licence and pharmacist", "A hospital-style price table with sorting", "A generic alternative finder that never tells anyone to switch", "A 3D hero with floating capsules on wide screens"]],
-      ["What you also get", ["Custom design made for the brand", "Custom features such as customer login or reports", "Six months of free support and five rounds of changes", "Same-day replies on WhatsApp, a logo tidy-up and social banners"]],
+      ["Everything in Business", ["Everything Business has: care pages, the refill club, privacy and returns", "A shop dashboard with orders, supplier record, expiry watch and reminders", "All the fields the Uttar Pradesh rule asks for, once for each branch"]],
+      ["What Premium adds", ["Three branches, each with its own licence and pharmacist", "A hospital-style price table with sorting", "A generic alternative finder that never tells anyone to switch", "Customer accounts, with a saved list and past orders", "Order tracking by order number", "A group dashboard: branch sales side by side, stock moves between branches, a compliance board, reports and a phone view"]],
+      ["What you also get", ["3D throughout: floating capsules on the home page and 3D branch bars on the dashboard", "Custom design made for the brand", "Custom features such as customer login or reports, built to your list", "Six months of free support and five rounds of changes", "Same-day replies on WhatsApp, a logo tidy-up and social banners"]],
     ],
     leaves: [],
     note: "Nothing is held back. Tell us about anything the shop needs that is not listed, and it can be built.",

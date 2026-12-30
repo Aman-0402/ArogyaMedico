@@ -18,7 +18,10 @@ import { Baby, Bandage, Droplet, HeartPulse, Leaf, Menu, MessageCircle, Minus, P
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { CATEGORIES, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, lastMonday, longDate, openStatus, orderMessage, rupees, searchStock, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
+import { NavLinks, SiteMap } from "../shared/Nav";
+import { About, Contact, Delivery, Faq, Prescription, Refill, Rules, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
+import { NAV, SITEMAP } from "../shared/sitemap.js";
 import { Avatar, store, use3D, useNow, useRoute } from "../shared/ui";
 
 const Strip3D = lazy(() => import("./Strip3D"));
@@ -27,9 +30,7 @@ type Item = (typeof STOCK)[number];
 type Line = { id: number; qty: number };
 const cartStore = store<Line[]>("arogya-basic-cart", []);
 const ICON: Record<string, typeof Pill> = { tablets: Pill, syrups: FlaskConical, diabetes: Droplet, heart: HeartPulse, baby: Baby, firstaid: Bandage, skin: Sparkles, devices: Thermometer, wellness: Leaf };
-const PAGES = [["", "Home"], ["medicines", "Medicines"], ["order", "Order"], ["about", "About and rules"]] as const;
 
-const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`;
 
 export default function App() {
   const route = useRoute();
@@ -42,7 +43,6 @@ export default function App() {
   const add = (id: number) => setCart((c) => (c.some((l) => l.id === id) ? c.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l)) : [...c, { id, qty: 1 }]));
   const change = (id: number, d: number) => setCart((c) => c.flatMap((l) => (l.id !== id ? [l] : l.qty + d < 1 ? [] : [{ ...l, qty: l.qty + d }])));
   const status = openStatus(SHOP.hours, now);
-  const page = route.split("/")[0];
 
   return (
     <>
@@ -53,17 +53,25 @@ export default function App() {
           <a className="brand" href="#/"><span className="logo" aria-hidden><Pill size={20} /></span>{SHOP.name}</a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
-            {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}{id === "order" && count > 0 && <span className="count">{count}</span>}</a>)}
+            <NavLinks nav={NAV.basic} pages={SITEMAP.basic} route={route} badge={(id) => (id === "order" && count > 0 ? <span className="count">{count}</span> : null)} />
           </nav>
         </div>
       </header>
       <main id="main">
-        {page === "" && <Home status={status.text} open={status.open} />}
-        {page === "medicines" && <Medicines add={add} cart={cart} />}
-        {page === "order" && <Order cart={cart} change={change} clear={() => setCart([])} />}
-        {page === "about" && <About now={now} />}
-        {page === "plan" && <PlanGuide id="basic" accent="#0d6b62" />}
-        {!["", "medicines", "order", "about", "plan"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
+        {route === "" && <Home status={status.text} open={status.open} />}
+        {route === "medicines" && <Medicines add={add} cart={cart} />}
+        {route === "order" && <Order cart={cart} change={change} clear={() => setCart([])} />}
+        {route === "prescription" && <Prescription />}
+        {route === "delivery" && <Delivery />}
+        {route === "services" && <Services />}
+        {route === "tips" && <Tips />}
+        {route === "refill" && <Refill />}
+        {route === "faq" && <Faq />}
+        {route === "about" && <About />}
+        {route === "rules" && <Rules updated={lastMonday(now)} />}
+        {route === "contact" && <Contact />}
+        {route === "plan" && <PlanGuide id="basic" accent="#0d6b62" />}
+        {!SITEMAP.basic.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
       </main>
       <Footer now={now} />
     </>
@@ -214,52 +222,12 @@ function Order({ cart, change, clear }: { cart: Line[]; change: (id: number, d: 
   );
 }
 
-function About({ now }: { now: Date }) {
-  const { licence, pharmacist } = COMPLIANCE;
-  return (
-    <section className="wrap pad">
-      <h1>About and rules</h1>
-      <div className="two">
-        <div className="panel">
-          <h2>Our pharmacist</h2>
-          <div className="pharm"><Avatar size={96} bg="#d4ece6" /><div><p className="who">{pharmacist.name}, {pharmacist.degree}</p><p>{pharmacist.council}</p><p>Registration number <b>{pharmacist.number}</b></p></div></div>
-          <p>{pharmacist.note}</p>
-        </div>
-        <div className="panel">
-          <h2>Our licence</h2>
-          <dl className="facts">
-            <div><dt>Licence</dt><dd>{licence.forms}</dd></div>
-            <div><dt>Numbers</dt><dd>{licence.numbers.join(" and ")}</dd></div>
-            <div><dt>Holder</dt><dd>{licence.holder}</dd></div>
-            <div><dt>Premises</dt><dd>{licence.holderAddress}</dd></div>
-            <div><dt>Stock list</dt><dd>Updated every week, last on {longDate(lastMonday(now))}</dd></div>
-          </dl>
-          <p className="fine">{COMPLIANCE.sample}</p>
-        </div>
-      </div>
-      <h2 className="gap">Rules we follow</h2>
-      <ul className="rules">{RULES.map((r) => <li key={r}>{r}</li>)}</ul>
-      <h2 className="gap">Find us</h2>
-      <div className="two">
-        <div className="panel">
-          <p><MapPin size={18} aria-hidden /> {SHOP.address}</p>
-          <p><a href={maps} target="_blank" rel="noreferrer">Get directions</a></p>
-          <p><Phone size={18} aria-hidden /> <a href={`tel:+91${SHOP.phone}`}>{SHOP.phone}</a></p>
-        </div>
-        <div className="panel">
-          <dl className="facts">{groupHours(SHOP.hours).map((g: { label: string; text: string }) => <div key={g.label}><dt>{g.label}</dt><dd>{g.text}</dd></div>)}</dl>
-          <p className="fine">We deliver to {SHOP.delivery.areas.join(", ")}.</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Footer({ now }: { now: Date }) {
   const { licence, pharmacist } = COMPLIANCE;
   return (
     <footer className="foot">
       <div className="wrap">
+        <SiteMap nav={NAV.basic} pages={SITEMAP.basic} />
         <p><b>{SHOP.name}</b>, {SHOP.address}</p>
         <p>Drug licence {licence.numbers.join(" and ")}. Pharmacist {pharmacist.name}, {pharmacist.council} no. {pharmacist.number}. Stock list updated {longDate(lastMonday(now))}.</p>
         <p>This is a sample website. The shop, people, numbers and prices are made up. <a href="../">See the other plans</a>. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>

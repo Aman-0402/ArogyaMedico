@@ -142,7 +142,7 @@ export function prices(item) {
   return { ptr, ptc, mrp: item.mrp };
 }
 
-export const rupees = (n) => `₹${Number.isInteger(n) ? n : n.toFixed(2)}`;
+export const rupees = (n) => `₹${Number.isInteger(n) ? n.toLocaleString("en-IN") : n.toFixed(2)}`;
 
 export function whatsappUrl(phone, text) {
   return `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
@@ -168,3 +168,17 @@ export function orderMessage({ shop, name = "", area = "", lines = [], note = ""
 
 /** Phone numbers in India: ten digits starting with 6 to 9. */
 export const validPhone = (text) => /^[6-9]\d{9}$/.test(String(text).replace(/[\s-]/g, ""));
+
+/**
+ * When a pack of tablets runs out, and the day to reorder. All dates are ISO days (YYYY-MM-DD).
+ * @param {{ perStrip: number, strips: number, perDay: number, from: string, leadDays?: number }} p
+ */
+export function refillPlan({ perStrip, strips, perDay, from, leadDays = 3 }) {
+  const total = Math.floor(perStrip) * Math.floor(strips);
+  if (!(total > 0) || !(perDay > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return null;
+  const days = Math.floor(total / perDay);
+  const add = (n) => new Date(new Date(`${from}T00:00:00Z`).getTime() + n * DAY).toISOString().slice(0, 10);
+  const last = add(days - 1 < 0 ? 0 : days - 1);
+  const reorder = add(Math.max(0, days - leadDays));
+  return { total, days, last, reorder };
+}

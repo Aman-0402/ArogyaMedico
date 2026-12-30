@@ -19,7 +19,10 @@ import { useEffect, useMemo, useState } from "react";
 import { CATEGORIES, COMPLIANCE, RULES, SHOP } from "../shared/data.js";
 import { groupHours, longDate, openStatus, orderMessage, rupees, searchStock, stockFreshness, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
 import { lazy, Suspense } from "react";
+import { NavLinks, SiteMap } from "../shared/Nav";
+import { About, Club, Contact, Corner, Delivery, Faq, Prescription, Privacy, Refill, Returns, Rules, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
+import { NAV, SITEMAP } from "../shared/sitemap.js";
 import { Avatar, store, use3D, useNow, useRoute } from "../shared/ui";
 
 const Bars3D = lazy(() => import("./Bars3D"));
@@ -28,7 +31,6 @@ import { nextId, update, useDb, type Item } from "./db";
 
 type Line = { id: number; qty: number };
 const cartStore = store<Line[]>("arogya-business-cart", []);
-const PAGES = [["", "Home"], ["medicines", "Medicines"], ["order", "Order"], ["rules", "Licence and rules"], ["contact", "Contact"]] as const;
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`;
 
 export default function App() {
@@ -55,22 +57,37 @@ export default function App() {
           <a className="brand" href="#/"><span className="cross" aria-hidden>+</span>{SHOP.name}</a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
-            {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}{id === "order" && count > 0 && <span className="count">{count}</span>}</a>)}
+            <NavLinks nav={NAV.business} pages={SITEMAP.business} route={route} badge={(id) => (id === "order" && count > 0 ? <span className="count">{count}</span> : null)} />
             <a className="admin-link" href="#/admin">Shop login</a>
           </nav>
         </div>
       </header>
       <main id="main">
-        {page === "" && <Home now={now} fresh={fresh} stock={db.stock} />}
-        {page === "medicines" && <Medicines stock={db.stock} add={add} cart={cart} updated={db.updated} />}
-        {page === "order" && <Order stock={db.stock} cart={cart} change={change} clear={() => setCart([])} />}
-        {page === "rules" && <Rules updated={db.updated} />}
-        {page === "contact" && <Contact />}
-        {page === "plan" && <PlanGuide id="business" accent="#12803f" />}
-        {!["", "medicines", "order", "rules", "contact", "plan"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
+        {route === "" && <Home now={now} fresh={fresh} stock={db.stock} />}
+        {route === "medicines" && <Medicines stock={db.stock} add={add} cart={cart} updated={db.updated} />}
+        {route === "order" && <Order stock={db.stock} cart={cart} change={change} clear={() => setCart([])} />}
+        {route === "prescription" && <Prescription />}
+        {route === "delivery" && <Delivery />}
+        {route === "services" && <Services />}
+        {route === "tips" && <Tips />}
+        {route === "refill" && <Refill />}
+        {route === "faq" && <Faq />}
+        {route === "about" && <About />}
+        {route === "rules" && <Rules updated={db.updated} />}
+        {route === "contact" && <Contact />}
+        {route === "care/diabetes" && <Corner id="diabetes" stock={db.stock} add={add} />}
+        {route === "care/heart" && <Corner id="heart" stock={db.stock} add={add} />}
+        {route === "care/baby" && <Corner id="baby" stock={db.stock} add={add} />}
+        {route === "care/elders" && <Corner id="elders" stock={db.stock} add={add} />}
+        {route === "club" && <Club />}
+        {route === "privacy" && <Privacy />}
+        {route === "returns" && <Returns />}
+        {route === "plan" && <PlanGuide id="business" accent="#12803f" />}
+        {!SITEMAP.business.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
       </main>
       <footer className="foot">
         <div className="wrap">
+          <SiteMap nav={NAV.business} pages={SITEMAP.business} />
           <p><b>{SHOP.name}</b>, {SHOP.address}. Drug licence {COMPLIANCE.licence.numbers.join(" and ")}. Pharmacist {COMPLIANCE.pharmacist.name}, no. {COMPLIANCE.pharmacist.number}. Stock updated {longDate(db.updated)}.</p>
           <p>This is a sample website. The shop, people, numbers and prices are made up. <a href="../">See the other plans</a>. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
         </div>
@@ -204,40 +221,6 @@ function Order({ stock, cart, change, clear }: { stock: Item[]; cart: Line[]; ch
         <button type="submit" className="btn primary"><MessageCircle size={18} aria-hidden />Save and send on WhatsApp</button>
         {lines.length > 0 && <button type="button" className="link" onClick={clear}>Clear the order</button>}
       </form>
-    </section>
-  );
-}
-
-function Rules({ updated }: { updated: string }) {
-  const { licence, pharmacist } = COMPLIANCE;
-  return (
-    <section className="wrap pad">
-      <h1>Licence and rules</h1>
-      <div className="split">
-        <div className="panel"><h2>Licence</h2>
-          <dl className="facts">
-            <div><dt>Licence</dt><dd>{licence.forms}</dd></div><div><dt>Numbers</dt><dd>{licence.numbers.join(" and ")}</dd></div>
-            <div><dt>Holder</dt><dd>{licence.holder}</dd></div><div><dt>Premises</dt><dd>{licence.holderAddress}</dd></div>
-            <div><dt>Retention</dt><dd>{licence.retention}</dd></div><div><dt>Stock list</dt><dd>Updated {longDate(updated)}, every week</dd></div>
-          </dl><p className="fine">{COMPLIANCE.sample}</p></div>
-        <div className="panel"><h2>Pharmacist</h2>
-          <div className="pharm"><Avatar size={92} bg="#dcefe2" /><div><p className="who">{pharmacist.name}, {pharmacist.degree}</p><p>{pharmacist.council}</p><p>Registration number <b>{pharmacist.number}</b></p></div></div>
-          <p>{pharmacist.note}</p></div>
-      </div>
-      <h2 className="gap">Rules we follow</h2>
-      <ul className="ruleslist">{RULES.map((r) => <li key={r}>{r}</li>)}</ul>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section className="wrap pad split">
-      <div><h1>Contact</h1>
-        <p><MapPin size={18} aria-hidden /> {SHOP.address}</p>
-        <p><a className="btn" href={maps} target="_blank" rel="noreferrer">Get directions</a> <a className="btn" href={`tel:+91${SHOP.phone}`}><Phone size={18} aria-hidden />{SHOP.phone}</a></p>
-        <p className="note">We deliver to {SHOP.delivery.areas.join(", ")}, within {SHOP.delivery.km} km. Delivery is free above {rupees(SHOP.delivery.freeAbove)}.</p></div>
-      <div className="panel"><h2>Opening hours</h2><dl className="facts">{groupHours(SHOP.hours).map((g: { label: string; text: string }) => <div key={g.label}><dt>{g.label}</dt><dd>{g.text}</dd></div>)}</dl></div>
     </section>
   );
 }

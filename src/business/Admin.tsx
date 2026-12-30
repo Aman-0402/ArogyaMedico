@@ -14,27 +14,32 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { AlertTriangle, ArrowLeft, Bell, ClipboardList, LogOut, Package, Pencil, Plus, RotateCcw, Trash2, Truck } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Bell, ClipboardList, HelpCircle, LayoutDashboard, LogOut, Package, Pencil, Plus, RotateCcw, Trash2, Truck } from "lucide-react";
 import { useRef, useState } from "react";
 import { CATEGORIES, SHOP } from "../shared/data.js";
 import { expiryState, lastMonday, longDate, rupees, searchStock, stockFreshness, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
-import { store, useNow } from "../shared/ui";
+import { store, useNow, useRoute } from "../shared/ui";
+import "../shared/dash/dash.css";
+import HowItWorks from "./HowItWorks";
+import Overview, { PhoneSection } from "./Overview";
 import { nextId, reset, update, useDb, type Item, type Order } from "./db";
 
 const session = store<boolean>("arogya-business-admin", false);
-const TABS = [["stock", "Stock", Package], ["orders", "Orders", ClipboardList], ["expiry", "Expiry", AlertTriangle], ["suppliers", "Suppliers", Truck], ["reminders", "Refill reminders", Bell]] as const;
+const TABS = [["", "Today", LayoutDashboard], ["orders", "Orders", ClipboardList], ["stock", "Stock", Package], ["expiry", "Expiry", AlertTriangle], ["suppliers", "Suppliers", Truck], ["reminders", "Refill reminders", Bell], ["how", "How it works", HelpCircle]] as const;
 type Tab = (typeof TABS)[number][0];
 
 export default function Admin() {
   const [ok, setOk] = useState(() => session.get());
-  const [tab, setTab] = useState<Tab>("stock");
+  const route = useRoute();
+  const sub = route.split("/")[1] ?? "";
+  const tab = (TABS.some((t) => t[0] === sub) ? sub : sub === "phone" ? "" : "") as Tab;
   const db = useDb();
   const now = useNow(60000);
   if (!ok) return <Login onIn={() => { session.set(true); setOk(true); }} />;
   const fresh = stockFreshness(db.updated, now);
   const newOrders = db.orders.filter((o) => o.status === "new").length;
   return (
-    <div className="adm">
+    <div className="adm dash">
       <header className="adm-head">
         <a href="#/" className="adm-back"><ArrowLeft size={18} aria-hidden />Back to the shop site</a>
         <h1>Shop dashboard</h1>
@@ -46,10 +51,12 @@ export default function Admin() {
       </div>
       <div className="adm-body">
         <nav aria-label="Dashboard sections" className="adm-nav">
-          {TABS.map(([id, label, Icon]) => <button key={id} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}><Icon size={18} aria-hidden />{label}{id === "orders" && newOrders > 0 && <span className="count">{newOrders}</span>}</button>)}
+          {TABS.map(([id, label, Icon]) => <a key={id} href={`#/admin${id ? `/${id}` : ""}`} aria-current={tab === id ? "page" : undefined}><Icon size={18} aria-hidden />{label}{id === "orders" && newOrders > 0 && <span className="count">{newOrders}</span>}</a>)}
           <button className="reset" onClick={() => confirm("Put back the sample data? Your changes in this browser will be lost.") && reset()}><RotateCcw size={18} aria-hidden />Reset demo data</button>
         </nav>
         <section className="adm-main" aria-live="polite">
+          {tab === "" && <Overview now={now} />}
+          {tab === "how" && <HowItWorks />}
           {tab === "stock" && <StockTab />}
           {tab === "orders" && <OrdersTab />}
           {tab === "expiry" && <ExpiryTab now={now} />}

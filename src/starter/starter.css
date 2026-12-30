@@ -101,7 +101,7 @@ h3 { font-size: 1.25rem; margin: 1.5rem 0 0.4rem; }
 section.wrap + section.wrap { margin-top: 0.5rem; }
 
 /* Tables. */
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.scroll { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
 table { border-collapse: collapse; width: 100%; font-size: 1rem; }
 th, td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { background: var(--tint); font-size: 0.95rem; white-space: nowrap; } tbody th { font-weight: 700; }

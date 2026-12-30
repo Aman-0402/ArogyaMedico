@@ -15,7 +15,7 @@
  */
 
 /* Basic: a friendly shop. Mint and teal, rounded cards, coral for the one thing to press. */
-:root { --ink: #0e2a27; --muted: #4a625f; --teal: #0d6b62; --teal-d: #095049; --mint: #e7f5f1; --bg: #f5fbf9; --line: #cfe3de; --coral: #d94a31; --coral-d: #b83a24; --butter: #ffe9a8; --warn: #7a4a00; --bad: #8f1d1d; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+:root { --ink: #0e2a27; --muted: #4a625f; --teal: #0d6b62; --teal-d: #095049; --mint: #e7f5f1; --bg: #f5fbf9; --line: #cfe3de; --coral: #d94a31; --coral-d: #b83a24; --butter: #ffe9a8; --warn: #7a4a00; --surface: #fff; --accent: var(--teal); --accent-ink: #fff; --accent-l: var(--mint); --r: 20px; --bad: #8f1d1d; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 * { box-sizing: border-box; }
 @media (min-width: 1800px) { html { font-size: 112.5%; } }
 body { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
@@ -33,12 +33,13 @@ h2 { font-size: 1.6rem; margin: 0 0 1rem; line-height: 1.2; } h3 { margin: 0; fo
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
 .logo { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 12px; background: var(--teal); color: #fff; }
-.head nav { display: flex; gap: 0.25rem; }
+.head { --nav-ink: var(--ink); --nav-hover: var(--mint); --nav-on: var(--teal); --nav-on-ink: #fff; --nav-drop: #fff; --nav-line: var(--line); }
+.head nav { display: flex; gap: 0.25rem; align-items: center; } .navg > button { border-radius: 999px; }
 .head nav a { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 0.9rem; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600; }
 .head nav a:hover { background: var(--mint); } .head nav a[aria-current="page"] { background: var(--teal); color: #fff; }
 .count { background: var(--coral); color: #fff; border-radius: 999px; font-size: 0.8rem; min-width: 1.3rem; height: 1.3rem; display: inline-grid; place-items: center; padding: 0 0.3rem; }
 .menu-btn { display: none; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line); background: #fff; border-radius: 12px; color: var(--ink); cursor: pointer; }
-@media (max-width: 46rem) {
+@media (max-width: 58rem) {
   .menu-btn { display: inline-grid; place-items: center; }
   .head nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 0.5rem 1rem 1rem; flex-direction: column; }
   .head nav.open { display: flex; } .head nav a { border-radius: 12px; }

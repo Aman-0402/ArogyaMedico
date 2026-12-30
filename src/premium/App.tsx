@@ -18,44 +18,31 @@ import { ArrowUpDown, BadgeCheck, Menu, MessageCircle, MapPin, Phone, Search, X 
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { BRANCHES, CATEGORIES, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { alternatives, groupHours, lastMonday, longDate, openStatus, prices, rupees, searchStock, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
+import { NavLinks, SiteMap } from "../shared/Nav";
+import { About, Club, Contact, Corner, Delivery, Faq, Prescription, Privacy, Refill, Returns, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
-import { Avatar, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
+import { NAV, SITEMAP } from "../shared/sitemap.js";
+import { HOURS, LEGAL } from "./branches";
+import Dashboard from "./Dashboard";
+import { cartStore, MyAccount, Order, Track, type Line } from "./shop";
+import { Avatar, QrCode, use3D, useNow, useRoute } from "../shared/ui";
 
 const Pills3D = lazy(() => import("./Pills3D"));
 type Item = (typeof STOCK)[number];
-
-const HOURS: Record<string, Record<number, [string, string][]>> = {
-  aliganj: SHOP.hours as unknown as Record<number, [string, string][]>,
-  gomti: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, [["08:00", "23:00"]]])),
-  indira: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, [["09:00", "21:00"]]])),
-};
-// One licence and one registered pharmacist for each branch, as each shop must have its own.
-const LEGAL: Record<string, { licence: string; pharmacist: string; number: string }> = {
-  aliganj: { licence: "UP-LKO-20-DEMO-0001 and UP-LKO-21-DEMO-0001", pharmacist: "Anita Srivastava, B.Pharm", number: "UPPC-DEMO-00000" },
-  gomti: { licence: "UP-LKO-20-DEMO-0002 and UP-LKO-21-DEMO-0002", pharmacist: "Rohit Mishra, B.Pharm", number: "UPPC-DEMO-00001" },
-  indira: { licence: "UP-LKO-20-DEMO-0003 and UP-LKO-21-DEMO-0003", pharmacist: "Farah Siddiqui, D.Pharm", number: "UPPC-DEMO-00002" },
-};
-const PAGES = [["", "Home"], ["prices", "Price list"], ["generic", "Generic finder"], ["branches", "Branches"], ["rules", "Licences and rules"]] as const;
-
-/** Wide screens with a mouse, WebGL and no wish for less motion. Phones get the drawn capsules. */
-function use3D() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const wide = matchMedia("(min-width: 760px) and (pointer: fine)").matches;
-    let gl = false;
-    try { gl = !!document.createElement("canvas").getContext("webgl2"); } catch { gl = false; }
-    setOn(wide && gl && !prefersReducedMotion());
-  }, []);
-  return on;
-}
 
 export default function App() {
   const route = useRoute();
   const page = route.split("/")[0];
   const now = useNow();
   const [menu, setMenu] = useState(false);
+  const [cart, setCart] = useState<Line[]>(() => cartStore.get());
+  useEffect(() => cartStore.set(cart), [cart]);
   useEffect(() => { setMenu(false); scrollTo(0, 0); }, [route]);
   const updated = longDate(lastMonday(now));
+  const add = (id: number) => setCart((c) => (c.some((l) => l.id === id) ? c.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l)) : [...c, { id, qty: 1 }]));
+  const change = (id: number, d: number) => setCart((c) => c.flatMap((l) => (l.id !== id ? [l] : l.qty + d < 1 ? [] : [{ ...l, qty: l.qty + d }])));
+  const count = cart.reduce((n, l) => n + l.qty, 0);
+  if (page === "dashboard") return <Dashboard />;
   return (
     <>
       <a className="skip" href="#main">Skip to the main part</a>
@@ -65,21 +52,41 @@ export default function App() {
           <a className="brand" href="#/"><span className="mark" aria-hidden /> {SHOP.name}</a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
-            {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
+            <NavLinks nav={NAV.premium} pages={SITEMAP.premium} route={route} badge={(id) => (id === "order" && count > 0 ? <span className="count">{count}</span> : null)} />
+            <a className="admin-link" href="#/dashboard">Group dashboard</a>
           </nav>
         </div>
       </header>
       <main id="main">
-        {page === "" && <Home now={now} updated={updated} />}
-        {page === "prices" && <Prices updated={updated} />}
-        {page === "generic" && <Generic />}
-        {page === "branches" && <Branches now={now} />}
-        {page === "rules" && <Rules updated={updated} />}
-        {page === "plan" && <PlanGuide id="premium" accent="#7ee0c3" onAccent="#0a1424" />}
-        {!["", "prices", "generic", "branches", "rules", "plan"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
+        {route === "" && <Home now={now} updated={updated} />}
+        {route === "prices" && <Prices updated={updated} add={add} />}
+        {route === "generic" && <Generic />}
+        {route === "branches" && <Branches now={now} />}
+        {route === "order" && <Order cart={cart} change={change} clear={() => setCart([])} />}
+        {route === "prescription" && <Prescription />}
+        {route === "delivery" && <Delivery />}
+        {route === "services" && <Services />}
+        {route === "tips" && <Tips />}
+        {route === "refill" && <Refill />}
+        {route === "faq" && <Faq />}
+        {route === "about" && <About group />}
+        {route === "rules" && <Rules updated={updated} />}
+        {route === "contact" && <Contact />}
+        {route === "care/diabetes" && <Corner id="diabetes" stock={STOCK} add={add} />}
+        {route === "care/heart" && <Corner id="heart" stock={STOCK} add={add} />}
+        {route === "care/baby" && <Corner id="baby" stock={STOCK} add={add} />}
+        {route === "care/elders" && <Corner id="elders" stock={STOCK} add={add} />}
+        {route === "club" && <Club />}
+        {route === "privacy" && <Privacy />}
+        {route === "returns" && <Returns />}
+        {route === "account" && <MyAccount cart={cart} />}
+        {route === "track" && <Track />}
+        {route === "plan" && <PlanGuide id="premium" accent="#7ee0c3" onAccent="#0a1424" />}
+        {!SITEMAP.premium.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
       </main>
       <footer className="foot">
         <div className="wrap">
+          <SiteMap nav={NAV.premium} pages={SITEMAP.premium} />
           <p><b>{SHOP.name}</b>, three branches in Lucknow. Every branch has its own drug licence and registered pharmacist, listed on <a href="#/rules">Licences and rules</a>. Stock list updated {updated}.</p>
           <p>This is a sample website. The shops, people, numbers and prices are made up. <a href="../">See the other plans</a>. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
         </div>
@@ -131,7 +138,7 @@ function Home({ now, updated }: { now: Date; updated: string }) {
 }
 
 type SortKey = "brand" | "ptr" | "ptc" | "mrp";
-function Prices({ updated }: { updated: string }) {
+function Prices({ updated, add }: { updated: string; add: (id: number) => void }) {
   const [query, setQuery] = useState(""); const [cat, setCat] = useState("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "brand", dir: 1 });
   const rows = useMemo(() => {
@@ -146,7 +153,7 @@ function Prices({ updated }: { updated: string }) {
   );
   return (
     <section className="wrap pad">
-      <h1>Price list</h1>
+      <h1>Medicines and prices</h1>
       <p className="lead">PTR is what the shop pays its supplier. PTC is what you pay. MRP is the printed maximum price. Sample figures. Updated {updated}.</p>
       <div className="bar">
         <label className="field grow"><span>Search</span><input type="search" placeholder="Medicine, brand or maker" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
@@ -155,16 +162,17 @@ function Prices({ updated }: { updated: string }) {
       <p className="note" role="status">{rows.length} shown</p>
       <div className="scroll" tabIndex={0} role="region" aria-label="Price list">
         <table>
-          <thead><tr>{head("brand", "Brand and medicine", false)}<th scope="col">Maker</th>{head("ptr", "PTR")}{head("ptc", "PTC")}{head("mrp", "MRP")}<th scope="col">Stock</th></tr></thead>
+          <thead><tr>{head("brand", "Brand and medicine", false)}<th scope="col">Maker</th>{head("ptr", "PTR")}{head("ptc", "PTC")}{head("mrp", "MRP")}<th scope="col">Stock</th><th scope="col"><span className="sr">Add to order</span></th></tr></thead>
           <tbody>
             {rows.map(({ i, p }) => (
               <tr key={i.id}>
                 <th scope="row">{i.brand}<span className="sub">{i.generic} {i.strength}, {i.pack}{i.sched !== "otc" && <b className="rx">Prescription needed</b>}</span></th>
                 <td>{i.maker}</td><td className="num">{rupees(p.ptr)}</td><td className="num"><b>{rupees(p.ptc)}</b></td><td className="num">{rupees(p.mrp)}</td>
                 <td><span className={`tag ${i.stock}`}>{STOCK_LABEL[i.stock as keyof typeof STOCK_LABEL]}</span></td>
+                <td><button className="btn small" disabled={i.stock === "out"} onClick={() => add(i.id)}>Add<span className="sr"> {i.brand} to order</span></button></td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={6}>Nothing matches.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={7}>Nothing matches.</td></tr>}
           </tbody>
         </table>
       </div>

@@ -19,7 +19,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /** Three bars for the stock board: in stock, running low, out of stock. They rise once, then tilt toward the pointer. */
-export default function Bars3D({ values }: { values: [number, number, number] }) {
+export default function Bars3D({ values, colors = [0x4be08f, 0xffc766, 0xff7a63] }: { values: [number, number, number]; colors?: number[] }) {
   const box = useRef<HTMLDivElement>(null);
   const key = values.join(",");
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function Bars3D({ values }: { values: [number, number, number] })
 
     const group = new THREE.Group(); scene.add(group);
     const max = Math.max(1, ...values);
-    const colours = [0x4be08f, 0xffc766, 0xff7a63];
+    const colours = colors;
     const mats = colours.map((c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 }));
     const geo = new THREE.BoxGeometry(1.4, 1, 1.4);
     const bars = values.map((v, i) => {
@@ -79,6 +79,6 @@ export default function Bars3D({ values }: { values: [number, number, number] })
       cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", vis);
       geo.dispose(); base.geometry.dispose(); (base.material as THREE.Material).dispose(); mats.forEach((m) => m.dispose()); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
-  }, [key]);
+  }, [key, colors.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
   return <div ref={box} className="bars3d" aria-hidden />;
 }
