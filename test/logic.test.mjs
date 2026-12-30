@@ -16,7 +16,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BRANCHES, CATEGORIES, COMPLIANCE, LOOKS, PLAN_OFFER, SHOP, STOCK } from "../src/shared/data.js";
+import { BRANCHES, CATEGORIES, CHOOSER_URL, COMPLIANCE, LOOKS, PLAN_OFFER, SHOP, STOCK } from "../src/shared/data.js";
 import { DASHBOARD, NAV, SITEMAP } from "../src/shared/sitemap.js";
 import { alternatives, expiryState, groupHours, istParts, lastMonday, longDate, openStatus, orderMessage, prices, refillPlan, searchStock, stockFreshness, validPhone } from "../src/shared/logic.js";
 
@@ -166,4 +166,9 @@ test("the refill calculator says when to reorder", () => {
   assert.equal(refillPlan({ perStrip: 10, strips: 1, perDay: 1, from: "30/12/2026" }), null);
   // Never a reorder date before the start, even for a very short supply.
   assert.equal(refillPlan({ perStrip: 2, strips: 1, perDay: 2, from: "2026-12-30" }).reorder, "2026-12-30");
+});
+
+test("each plan is its own site, and the old address compares them", () => {
+  assert.equal(CHOOSER_URL, "https://aman-0402.github.io/ArogyaMedico/");
+  assert.deepEqual(LOOKS.map((l) => l.url), ["Starter", "Basic", "Business", "Premium"].map((n) => `https://aman-0402.github.io/ArogyaMedico-${n}/`));
 });

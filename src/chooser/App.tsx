@@ -68,7 +68,7 @@ export default function App() {
               <p className="price">{l.price}</p>
               <p>{l.blurb}</p>
               <p className="pages">{l.pages}</p>
-              <a className="open" href={l.path}>Open {l.name}</a>
+              <a className="open" href={l.url}>Open {l.name}</a>
             </li>
           ))}
         </ul>

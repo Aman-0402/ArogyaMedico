@@ -133,11 +133,14 @@ export const BRANCHES = [
 
 /** Every plan of the sample site: what the client gets and what it costs. Kept in step with the portfolio's plans. */
 const count = (id) => SITEMAP[id].length;
+const SITE = "https://aman-0402.github.io/";
+/** Each plan is its own repository and its own site. The old ArogyaMedico address is the page that compares the four. */
+export const CHOOSER_URL = `${SITE}ArogyaMedico/`;
 export const LOOKS = [
-  { id: "starter", name: "Starter", price: "₹5,000", path: "starter/", blurb: "Five pages with every field the regulator asks for, the weekly stock list, a bottle in 3D, a printable counter notice and WhatsApp.", pages: `${count("starter")} pages` },
-  { id: "basic", name: "Basic", price: "₹12,000", path: "basic/", blurb: "A full shop site: search the stock list, order and send a prescription on WhatsApp, delivery check, refill calculator and help pages.", pages: `${count("basic")} pages` },
-  { id: "business", name: "Business", price: "₹22,000", path: "business/", blurb: "Nineteen pages and a working dashboard: today's numbers in charts, stock, orders, expiry, suppliers and refill reminders, on a phone too.", pages: `${count("business")} pages and a working dashboard` },
-  { id: "premium", name: "Premium", price: "₹35,000 and up", path: "premium/", blurb: "Everything, with 3D: three branches, a price table, a generic finder, customer accounts, order tracking and a group dashboard.", pages: `${count("premium")} pages, a group dashboard and 3D` },
+  { id: "starter", name: "Starter", price: "₹5,000", url: `${SITE}ArogyaMedico-Starter/`, blurb: "Five pages with every field the regulator asks for, the weekly stock list, a bottle in 3D, a printable counter notice and WhatsApp.", pages: `${count("starter")} pages` },
+  { id: "basic", name: "Basic", price: "₹12,000", url: `${SITE}ArogyaMedico-Basic/`, blurb: "A full shop site: search the stock list, order and send a prescription on WhatsApp, delivery check, refill calculator and help pages.", pages: `${count("basic")} pages` },
+  { id: "business", name: "Business", price: "₹22,000", url: `${SITE}ArogyaMedico-Business/`, blurb: "Nineteen pages and a working dashboard: today's numbers in charts, stock, orders, expiry, suppliers and refill reminders, on a phone too.", pages: `${count("business")} pages and a working dashboard` },
+  { id: "premium", name: "Premium", price: "₹35,000 and up", url: `${SITE}ArogyaMedico-Premium/`, blurb: "Everything, with 3D: three branches, a price table, a generic finder, customer accounts, order tracking and a group dashboard.", pages: `${count("premium")} pages, a group dashboard and 3D` },
 ];
 
 /** What every plan has, from the portfolio's price list. */

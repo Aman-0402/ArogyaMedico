@@ -58,5 +58,5 @@ export default defineConfig(({ command }) => ({
     },
   ],
   server: { port: 5191 },
-  build: { rolldownOptions: { input: ["index.html", "starter/index.html", "basic/index.html", "business/index.html", "premium/index.html", "404.html"] } },
+  build: { rolldownOptions: { input: ["index.html", "404.html"] } },
 }));
