@@ -14,8 +14,8 @@
  * libraries and images used here keep their own licenses.
  */
 
-/* The page that shows the four plans side by side. Plain white and green: the four samples carry the style. */
-:root { --ink: #14221c; --muted: #4c5f56; --green: #0b7a4b; --line: #d3ddd7; --bg: #f7faf8; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+/* The page that shows the four plans side by side. Each plan card wears its own site's colours. */
+:root { --ink: #14221c; --muted: #4c5f56; --green: #0b6b43; --line: #d3ddd7; --bg: #ffffff; --splash-bg: #14221c; --splash-fg: #ffffff; --splash-a: #ffd23f; --splash-b: #d62f66; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 * { box-sizing: border-box; }
 @media (min-width: 1800px) { html { font-size: 112.5%; } } body { margin: 0; font-size: 1.0625rem; line-height: 1.6; } a { color: var(--green); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -24,16 +24,36 @@
 .top { padding-block: 3.5rem 2rem; } h1 { font-size: clamp(2.3rem, 1.3rem + 4vw, 4rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -0.02em; } .lead { max-width: 62ch; color: var(--muted); font-size: 1.2rem; margin: 0; }
 h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.6rem; }
 .plans { list-style: none; margin: 1rem 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1rem; }
-.plan { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; display: grid; gap: 0.5rem; align-content: start; } .plan p { margin: 0; } .plan h2 { margin: 0; }
+.plan { border-radius: 8px; padding: 1.3rem; display: grid; gap: 0.5rem; align-content: start; } .plan p { margin: 0; } .plan h2 { margin: 0; }
 .price { font-size: 1.6rem; font-weight: 800; } .pages { color: var(--muted); font-size: 0.95rem; }
-.swatch { display: flex; height: 3.2rem; border-radius: 6px; overflow: hidden; margin-bottom: 0.4rem; } .swatch span { flex: 1; }
-.starter .swatch span:nth-child(1) { background: #fff; border: 1px solid #14171a; } .starter .swatch span:nth-child(2) { background: #14171a; } .starter .swatch span:nth-child(3) { background: #0b7a4b; }
-.basic .swatch span:nth-child(1) { background: #e7f5f1; } .basic .swatch span:nth-child(2) { background: #0d6b62; } .basic .swatch span:nth-child(3) { background: #d94a31; }
-.business .swatch span:nth-child(1) { background: #f3f4f6; } .business .swatch span:nth-child(2) { background: #1f242a; } .business .swatch span:nth-child(3) { background: #12803f; }
-.premium .swatch span:nth-child(1) { background: #0a1424; } .premium .swatch span:nth-child(2) { background: #14253f; } .premium .swatch span:nth-child(3) { background: #ff7a63; }
-.open { display: inline-flex; align-items: center; min-height: 2.9rem; margin-top: 0.5rem; padding: 0 1.1rem; background: var(--ink); color: #fff; border-radius: 6px; font-weight: 700; text-decoration: none; width: fit-content; } .open:hover { background: #000; }
+.brand { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.5rem; font-weight: 800; font-size: 1.2rem; } .brand svg { width: 2.4rem; height: auto; rotate: -16deg; } .brand .l { fill: #ffd23f; stroke: #14221c; stroke-width: 4; } .brand .r { fill: #d62f66; stroke: #14221c; stroke-width: 4; }
+.plan { border: 2px solid var(--ink); }
+.starter { background: #ffd23f; } .starter .open { background: #b85400; } .starter .open:hover { background: #8f3f00; }
+.basic { background: #dff3d9; } .basic .open { background: #d4452a; } .basic .open:hover { background: #b9371f; }
+.business { background: #1f4fd1; color: #fff; } .business .pages { color: #dbe5ff; } .business .open { background: #ffb02e; color: #1a1200; } .business .open:hover { background: #fff; }
+.premium { background: #2c1546; color: #fff; } .premium .pages { color: #dccbef; } .premium .open { background: #d62f66; } .premium .open:hover { background: #b82356; }
+.starter .pages, .basic .pages { color: var(--ink); }
+thead th:nth-child(2) { border-top: 6px solid #ffd23f; } thead th:nth-child(3) { border-top: 6px solid #17803f; } thead th:nth-child(4) { border-top: 6px solid #1f4fd1; } thead th:nth-child(5) { border-top: 6px solid #2c1546; }
+.open { display: inline-flex; align-items: center; min-height: 2.9rem; margin-top: 0.5rem; padding: 0 1.1rem; background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 6px; font-weight: 700; text-decoration: none; width: fit-content; } .open:hover { background: #000; }
 .rule { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-bottom: 3rem; } .rule ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.5rem; } .rule li { display: flex; gap: 0.6rem; align-items: start; } .rule svg { color: var(--green); flex: none; margin-top: 0.3rem; }
 .cmp { margin-bottom: 3rem; } .scroll { position: relative; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; } .scroll:focus-visible { outline-offset: 0; }
 table { border-collapse: collapse; width: 100%; min-width: 40rem; } th, td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); text-align: center; } tbody th, thead th:first-child { text-align: left; } thead th { background: #eef4f0; vertical-align: bottom; } thead th span { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; } tbody tr:last-child > * { border-bottom: 0; } td svg { color: var(--green); } td:has(.sr:last-child) svg { vertical-align: middle; }
 .fine { color: var(--muted); font-size: 0.95rem; }
 .foot { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; color: var(--muted); font-size: 0.95rem; }
+
+/* The opening. */
+.splash { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 0.6rem; padding: 1rem; text-align: center; background: var(--splash-bg); color: var(--splash-fg); cursor: pointer; animation: splash-out 0.4s ease 1.9s forwards; }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+.splash-caps { width: clamp(6.5rem, 22vw, 9rem); height: auto; overflow: visible; margin-bottom: 0.6rem; animation: splash-tilt 0.5s ease 0.85s both; }
+.splash-caps path { stroke: var(--splash-fg); stroke-width: 3; stroke-linejoin: round; }
+.splash-caps .l { fill: var(--splash-a); animation: splash-l 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both; }
+.splash-caps .r { fill: var(--splash-b); animation: splash-r 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both; }
+.splash-caps .plus { fill: #14221c; stroke: none; animation: splash-up 0.4s ease 0.7s both; }
+@keyframes splash-l { from { transform: translateX(-2.2rem); opacity: 0; } }
+@keyframes splash-r { from { transform: translateX(2.2rem); opacity: 0; } }
+@keyframes splash-tilt { to { transform: rotate(-16deg); } }
+.splash-name { margin: 0; font-size: clamp(2.2rem, 9vw, 4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; animation: splash-up 0.5s ease 0.9s both; }
+.splash-tag { margin: 0; font-size: 1.1rem; opacity: 0.85; animation: splash-up 0.5s ease 1.15s both; }
+@keyframes splash-up { from { opacity: 0; transform: translateY(0.6rem); } }
+.splash-skip { position: absolute; top: 1rem; right: 1rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+@media print, (prefers-reduced-motion: reduce) { .splash { display: none; } }

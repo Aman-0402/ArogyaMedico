@@ -14,6 +14,7 @@
  * libraries and images used here keep their own licenses.
  */
 
+import { useEffect, useState } from "react";
 import { Check, Minus } from "lucide-react";
 import { LOOKS, SHOP } from "../shared/data.js";
 import { SITEMAP } from "../shared/sitemap.js";
@@ -50,11 +51,41 @@ const MATRIX: [string, Cell[]][] = [
   ["3D hero on wide screens", [false, false, false, true]],
 ];
 
+/** The opening: a capsule closes, then the name. Once per visit, about two seconds, skippable. */
+function Splash({ name, tag }: { name: string; tag?: string }) {
+  const KEY = "arogya-chooser-splash";
+  const [show, setShow] = useState(() => {
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    try { return !sessionStorage.getItem(KEY); } catch { return false; }
+  });
+  const done = () => { try { sessionStorage.setItem(KEY, "1"); } catch { /* private mode: it will show again */ } setShow(false); };
+  useEffect(() => {
+    if (!show) return;
+    const timer = setTimeout(done, 2300);
+    return () => clearTimeout(timer);
+  }, [show]);
+  if (!show) return null;
+  return (
+    <div className="splash" role="status" aria-label={`Loading ${name}`} onClick={done}>
+      <svg className="splash-caps" viewBox="0 0 120 56" aria-hidden>
+        <path className="l" d="M60 4H28a24 24 0 0 0 0 48h32z" />
+        <path className="r" d="M60 4h32a24 24 0 0 1 0 48H60z" />
+        <path className="plus" d="M33 26h7v-7h4v7h7v4h-7v7h-4v-7h-7z" />
+      </svg>
+      <p className="splash-name" aria-hidden>{name}</p>
+      {tag && <p className="splash-tag" aria-hidden>{tag}</p>}
+      <button type="button" className="splash-skip" onClick={(e) => { e.stopPropagation(); done(); }}>Skip</button>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
+      <Splash name={SHOP.name} tag={SHOP.tagline} />
       <header className="top">
         <div className="wrap">
+          <p className="brand"><svg viewBox="0 0 120 56" aria-hidden><path className="l" d="M60 4H28a24 24 0 0 0 0 48h32z" /><path className="r" d="M60 4h32a24 24 0 0 1 0 48H60z" /></svg>{SHOP.name}</p>
           <h1>One chemist, four websites</h1>
           <p className="lead">{SHOP.name} is a made-up chemist in Lucknow. Open each plan to see how much a shop gets for its money. Every plan carries the details the Uttar Pradesh drug regulator asks a pharmacy to show on its website.</p>
         </div>
@@ -63,7 +94,6 @@ export default function App() {
         <ul className="plans">
           {LOOKS.map((l) => (
             <li key={l.id} className={`plan ${l.id}`}>
-              <div className="swatch" aria-hidden><span /><span /><span /></div>
               <h2>{l.name}</h2>
               <p className="price">{l.price}</p>
               <p>{l.blurb}</p>
