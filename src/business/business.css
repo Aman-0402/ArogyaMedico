@@ -17,12 +17,13 @@
 /* Business: a working desk. Graphite and white, one signal green, amber for warnings. Dense and tabular. */
 :root { --ink: #16191d; --muted: #555d66; --graphite: #1f242a; --g2: #2c333b; --green: #12803f; --green-l: #dff3e6; --amber: #8a5300; --amber-l: #fff1d0; --red: #9c1c1c; --red-l: #fde8e6; --line: #d5d9de; --bg: #f3f4f6; font-family: "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 * { box-sizing: border-box; }
+@media (min-width: 1800px) { html { font-size: 112.5%; } }
 body { margin: 0; font-size: 1rem; line-height: 1.5; }
 a { color: var(--green); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 5px #ffd36b; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: 0.5rem; top: -4rem; background: #000; color: #fff; padding: 0.6rem 1rem; z-index: 30; } .skip:focus { top: 0.5rem; }
-.wrap { max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; } .pad { padding-block: 2rem 3rem; }
+.wrap { max-width: 1450px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); } .pad { padding-block: 2rem 3rem; }
 h1 { font-size: clamp(1.8rem, 1.1rem + 2.6vw, 2.8rem); line-height: 1.12; margin: 0 0 0.6rem; letter-spacing: -0.015em; } h2 { font-size: 1.35rem; margin: 0 0 0.7rem; } .gap { margin-top: 2rem; }
 .lead { color: var(--muted); max-width: 60ch; margin: 0 0 1rem; font-size: 1.1rem; } .fine { color: var(--muted); font-size: 0.9rem; } .note { color: var(--muted); }
 .err { color: var(--red); font-weight: 600; } small.err { font-weight: 600; }
@@ -48,6 +49,7 @@ h1 { font-size: clamp(1.8rem, 1.1rem + 2.6vw, 2.8rem); line-height: 1.12; margin
 .hero { background: #fff; border-bottom: 1px solid var(--line); } .hero-in { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; padding-block: 2.5rem 3rem; align-items: start; } @media (max-width: 56rem) { .hero-in { grid-template-columns: 1fr; gap: 1.5rem; } }
 .chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; border-radius: 3px; background: var(--amber-l); color: var(--amber); font-weight: 600; margin: 0 0 1rem; } .chip.ok { background: var(--green-l); color: #0b5e2d; }
 .bigsearch { display: flex; align-items: center; gap: 0.6rem; border: 2px solid var(--ink); border-radius: 4px; padding: 0.35rem 0.4rem 0.35rem 0.9rem; background: #fff; max-width: 34rem; } .bigsearch input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 1.1rem; min-width: 0; background: none; }
+.bars3d { height: 9rem; margin: -0.2rem 0 0.4rem; }
 .board { background: var(--graphite); color: #fff; padding: 1.4rem; border-radius: 6px; } .board h2 { margin: 0 0 0.3rem; }
 .fresh { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0 0 1rem; color: #9ee6b8; font-weight: 600; } .fresh.late { color: #ffc766; }
 .board dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0 0 0.8rem; } .board dl div { background: var(--g2); border-radius: 4px; padding: 0.7rem; } .board dt { font-size: 0.85rem; color: #c7cdd4; } .board dd { margin: 0; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; } .g { color: #67e08f; } .a { color: #ffc766; } .r { color: #ff9d94; } .board .fine { color: #c7cdd4; margin: 0; }
@@ -75,9 +77,9 @@ table { border-collapse: collapse; width: 100%; min-width: 40rem; } th, td { tex
 
 /* The shop dashboard */
 .adm { min-height: 100vh; background: var(--bg); }
-.adm-head { background: var(--graphite); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; padding: 0.8rem 1.25rem; } .adm-head h1 { font-size: 1.3rem; margin: 0; } .adm-head .btn { background: transparent; color: #fff; border-color: #6c7680; } .adm-back { color: #fff; display: inline-flex; gap: 0.4rem; align-items: center; }
-.adm-banner { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: var(--green-l); color: #0b5e2d; font-weight: 600; } .adm-banner.late { background: var(--amber-l); color: var(--amber); }
-.adm-body { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; padding: 1.5rem 1.25rem 3rem; max-width: 82rem; margin-inline: auto; } @media (max-width: 52rem) { .adm-body { grid-template-columns: 1fr; } }
+.adm-head { background: var(--graphite); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; padding: 0.8rem clamp(1.25rem, 3vw, 3rem); } .adm-head h1 { font-size: 1.3rem; margin: 0; } .adm-head .btn { background: transparent; color: #fff; border-color: #6c7680; } .adm-back { color: #fff; display: inline-flex; gap: 0.4rem; align-items: center; }
+.adm-banner { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; padding: 0.6rem clamp(1.25rem, 3vw, 3rem); background: var(--green-l); color: #0b5e2d; font-weight: 600; } .adm-banner.late { background: var(--amber-l); color: var(--amber); }
+.adm-body { display: grid; grid-template-columns: clamp(14rem, 14vw, 19rem) minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 3rem); padding: 1.5rem clamp(1.25rem, 3vw, 3rem) 3rem; width: 100%; } @media (max-width: 52rem) { .adm-body { grid-template-columns: 1fr; } }
 .adm-nav { display: flex; flex-direction: column; gap: 0.3rem; align-self: start; } @media (max-width: 52rem) { .adm-nav { flex-direction: row; flex-wrap: wrap; } }
 .adm-nav button { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid transparent; background: transparent; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; color: var(--ink); text-align: left; } .adm-nav button:hover { background: #fff; } .adm-nav button[aria-current="page"] { background: #fff; border-color: var(--line); box-shadow: inset 3px 0 0 var(--green); } .adm-nav .reset { color: var(--red); margin-top: 1rem; }
 .adm-main { min-width: 0; } .adm-tools { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 1rem; } .adm-tools h2 { margin: 0; margin-right: auto; }

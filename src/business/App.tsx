@@ -18,7 +18,11 @@ import { Clock, MapPin, Menu, MessageCircle, Minus, Phone, Plus, Search, ShieldC
 import { useEffect, useMemo, useState } from "react";
 import { CATEGORIES, COMPLIANCE, RULES, SHOP } from "../shared/data.js";
 import { groupHours, longDate, openStatus, orderMessage, rupees, searchStock, stockFreshness, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
-import { Avatar, store, useNow, useRoute } from "../shared/ui";
+import { lazy, Suspense } from "react";
+import PlanGuide, { Ribbon } from "../shared/PlanGuide";
+import { Avatar, store, use3D, useNow, useRoute } from "../shared/ui";
+
+const Bars3D = lazy(() => import("./Bars3D"));
 import Admin from "./Admin";
 import { nextId, update, useDb, type Item } from "./db";
 
@@ -45,6 +49,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to the main part</a>
+      <Ribbon id="business" />
       <header className="head">
         <div className="wrap head-in">
           <a className="brand" href="#/"><span className="cross" aria-hidden>+</span>{SHOP.name}</a>
@@ -61,7 +66,8 @@ export default function App() {
         {page === "order" && <Order stock={db.stock} cart={cart} change={change} clear={() => setCart([])} />}
         {page === "rules" && <Rules updated={db.updated} />}
         {page === "contact" && <Contact />}
-        {!["", "medicines", "order", "rules", "contact"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
+        {page === "plan" && <PlanGuide id="business" accent="#12803f" />}
+        {!["", "medicines", "order", "rules", "contact", "plan"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
       </main>
       <footer className="foot">
         <div className="wrap">
@@ -77,6 +83,7 @@ function Home({ now, fresh, stock }: { now: Date; fresh: { level: string; text: 
   const status = openStatus(SHOP.hours, now);
   const [q, setQ] = useState("");
   const n = (s: string) => stock.filter((i) => i.stock === s).length;
+  const threeD = use3D();
   return (
     <>
       <section className="hero">
@@ -99,6 +106,7 @@ function Home({ now, fresh, stock }: { now: Date; fresh: { level: string; text: 
               <div><dt>Running low</dt><dd className="a">{n("low")}</dd></div>
               <div><dt>Out of stock</dt><dd className="r">{n("out")}</dd></div>
             </dl>
+            {threeD && <Suspense fallback={null}><Bars3D values={[n("in"), n("low"), n("out")]} /></Suspense>}
             <p className="fine">{stock.length} medicines and products listed.</p>
           </div>
         </div>

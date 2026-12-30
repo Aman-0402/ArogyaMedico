@@ -131,8 +131,112 @@ export const BRANCHES = [
 
 /** Every plan of the sample site: what the client gets and what it costs. Kept in step with the portfolio's plans. */
 export const LOOKS = [
-  { id: "starter", name: "Starter", price: "₹5,000", path: "starter/", blurb: "One page with every field the regulator asks for, the weekly stock list, a counter QR code and WhatsApp.", pages: "1 page" },
+  { id: "starter", name: "Starter", price: "₹5,000", path: "starter/", blurb: "Three pages with every field the regulator asks for, the weekly stock list, a bottle in 3D, a counter QR code and WhatsApp.", pages: "3 pages" },
   { id: "basic", name: "Basic", price: "₹12,000", path: "basic/", blurb: "A friendly shop site. Search the stock list, browse by kind, send a prescription photo on WhatsApp.", pages: "4 pages" },
-  { id: "business", name: "Business", price: "₹22,000", path: "business/", blurb: "A working dashboard: update stock weekly, handle orders, track expiry and the supplier record.", pages: "6 pages and an admin dashboard" },
-  { id: "premium", name: "Premium", price: "₹35,000 and up", path: "premium/", blurb: "Three branches, a generic-alternative finder, a hospital-style price table and a 3D hero.", pages: "Custom, with 3D" },
+  { id: "business", name: "Business", price: "₹22,000", path: "business/", blurb: "A working dashboard: update stock weekly, handle orders, track expiry and the supplier record.", pages: "5 pages and an admin dashboard" },
+  { id: "premium", name: "Premium", price: "₹35,000 and up", path: "premium/", blurb: "Three branches, a generic-alternative finder, a hospital-style price table and a 3D hero.", pages: "5 pages, with 3D" },
 ];
+
+/** What every plan has, from the portfolio's price list. */
+export const EVERY_PLAN = [
+  "Looks right on phone, tablet and computer",
+  "HTTPS (the lock in the browser)",
+  "Fast loading, with compressed pictures",
+  "Your logo and brand colours",
+  "Free support after delivery: bug fixes and small corrections",
+  "The source code is handed over to you",
+];
+
+/**
+ * @typedef {{ headline: string, for: string, facts: [string, string][], hosting: string, pages: [string, string, string][],
+ *   includes: [string, string[]][], leaves: [string, string][], note: string, next: string | null }} Offer
+ */
+
+/**
+ * The page that explains each plan inside its own sample site. Page links are for that plan's own site.
+ * @type {Record<"starter" | "basic" | "business" | "premium", Offer>}
+ */
+export const PLAN_OFFER = {
+  starter: {
+    headline: "A complete, rule-following pharmacy site in three pages.",
+    for: "A neighbourhood chemist who must show the licence, the pharmacist and the weekly stock online, and wants customers to find the shop and message on WhatsApp.",
+    facts: [["3 pages", "Home, Medicines, Shop and contact"], ["About 4 days", "From your details to a live site"], ["2 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
+    hosting: "Free hosting and a free web address such as yourshop.netlify.app.",
+    pages: [
+      ["Home", "#/", "Shop name, open or closed now, call, WhatsApp and directions, the licence and the pharmacist, and a preview of this week's stock."],
+      ["Medicines", "#/medicines", "The weekly stock list by kind, with strength, pack size, MRP and the date it was last updated."],
+      ["Shop and contact", "#/shop", "Opening hours, address, how to order, the counter QR code to print, and the rules the shop follows."],
+    ],
+    includes: [
+      ["What the Uttar Pradesh rule asks for", ["Pharmacy name and drug licence numbers", "Licence holder and the address of the premises", "Pharmacist's name, registration number and picture", "Stock list with the date of the last update", "Website address and a QR code for the billing counter"]],
+      ["What helps your customers", ["Open now or closed, with today's hours", "Call, WhatsApp and directions in one tap", "Prescription medicines clearly marked", "A list of rules in plain words"]],
+      ["What you also get", ["A medicine bottle in 3D on the home page, on wide screens", "A print-ready notice for the billing counter", "A short opening animation, once per visit", "Your logo, colours and the source code"]],
+    ],
+    leaves: [["Search and filter the stock list", "Basic"], ["An order list that opens WhatsApp", "Basic"], ["A dashboard to update stock yourself", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
+    note: "Starter has no dashboard, so the stock list is changed by us when you send the new list each week.",
+    next: "basic",
+  },
+  basic: {
+    headline: "Everything in Starter, and customers can search and order.",
+    for: "A chemist with a long stock list, where customers want to search a medicine and send an order list before they walk in.",
+    facts: [["Up to 6 pages", "This sample uses 4"], ["About 6 days", "From your details to a live site"], ["2 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
+    hosting: "Hosting is included for the first year. Your own domain is connected, bought in your name and paid by you.",
+    pages: [
+      ["Home", "#/", "A friendly front page, open or closed now, why customers can trust the shop, popular kinds of medicine."],
+      ["Medicines", "#/medicines", "Search by brand or generic name, filter by kind and by prescription, and add medicines to a list."],
+      ["Order", "#/order", "The list, your name and area, then one tap opens WhatsApp with the message ready. A prescription photo goes in the same chat."],
+      ["About and rules", "#/about", "The licence, the pharmacist, hours, the counter QR code and the rules the shop follows."],
+    ],
+    includes: [
+      ["Everything in Starter", ["All the fields the Uttar Pradesh rule asks for", "The weekly stock list with its update date", "Call, WhatsApp and directions"]],
+      ["What Basic adds", ["Search and filters on the stock list", "An order list with quantities", "A message built for WhatsApp, with no payment taken", "A short list of common questions"]],
+      ["What you also get", ["A pill strip in 3D on the home page, on wide screens", "Basic SEO so Google can read the site", "Your own domain connected", "Scroll animations that respect reduced motion"]],
+    ],
+    leaves: [["A dashboard to update stock yourself", "Business"], ["Orders, suppliers and expiry records", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
+    note: "",
+    next: "business",
+  },
+  business: {
+    headline: "Everything in Basic, and a dashboard that runs the shop's records.",
+    for: "A busy chemist who wants to update stock, handle orders and keep the supplier and expiry records without calling a developer.",
+    facts: [["Up to 10 pages", "This sample has 5 and a dashboard"], ["About 14 days", "From your details to a live site"], ["3 rounds of changes", "While the site is being built"], ["2 months of support", "Free fixes and small corrections after delivery"]],
+    hosting: "Hosting is included for the first year. Your own domain is connected, bought in your name and paid by you.",
+    pages: [
+      ["Home", "#/", "Search first. A freshness note tells customers how recent the stock list is."],
+      ["Medicines", "#/medicines", "Live stock from the dashboard, with search, filters and an order list."],
+      ["Order", "#/order", "The list and a WhatsApp message with the customer's name and area."],
+      ["Licence and rules", "#/rules", "The licence, the pharmacist, the counter QR code and the rules."],
+      ["Contact", "#/contact", "Hours, address and a question form that opens WhatsApp."],
+      ["Shop dashboard", "#/admin", "Login for the owner. Sample login: admin and arogya123."],
+    ],
+    includes: [
+      ["Everything in Basic", ["Search, filters and the order list", "All the fields the Uttar Pradesh rule asks for", "Call, WhatsApp and directions"]],
+      ["What Business adds", ["Update each medicine's stock and price from a dashboard", "See every order request and mark it done", "A supplier record that stores only the last four digits of an ID", "Expiry watch and refill reminders", "A banner that warns when the weekly update is late"]],
+      ["What you also get", ["Light and clear admin screens for any screen size", "Data kept in the browser for this sample, and a reset button", "Full SEO set up, visitor statistics set up"]],
+    ],
+    leaves: [["Three branches, each with its own licence", "Premium"], ["A price table with MRP, price to patient and purchase price", "Premium"], ["A generic alternative finder", "Premium"], ["Custom 3D scenes", "Premium"]],
+    note: "In this sample the dashboard keeps its data in your browser only. A real shop gets a database behind it.",
+    next: "premium",
+  },
+  premium: {
+    headline: "Everything in Business, for a shop with several branches.",
+    for: "A chemist group, or a hospital pharmacy, that needs one licence and one pharmacist shown per branch and the price columns a hospital pharmacy must list.",
+    facts: [["Up to 20 pages", "This sample uses 5"], ["About 25 days", "From your details to a live site"], ["5 rounds of changes", "While the site is being built"], ["6 months of support", "Free fixes and small corrections after delivery"]],
+    hosting: "Hosting is included for the first year. Your own domain is connected, bought in your name and paid by you.",
+    pages: [
+      ["Home", "#/", "A 3D hero, a search box and the branches at a glance."],
+      ["Price list", "#/prices", "Brand, generic name, MRP, price to patient and purchase price, with sorting."],
+      ["Generic finder", "#/generic", "Pick a brand and see the same medicine and strength from other makers, cheapest first."],
+      ["Branches", "#/branches", "Each branch with its address, hours, licence and registered pharmacist."],
+      ["Licences and rules", "#/rules", "Every licence and the rules the group follows."],
+    ],
+    includes: [
+      ["Everything in Business", ["The dashboard, orders, supplier record and expiry watch", "Search, filters and the order list", "All the fields the Uttar Pradesh rule asks for"]],
+      ["What Premium adds", ["Three branches, each with its own licence and pharmacist", "A hospital-style price table with sorting", "A generic alternative finder that never tells anyone to switch", "A 3D hero with floating capsules on wide screens"]],
+      ["What you also get", ["Custom design made for the brand", "Custom features such as customer login or reports", "Six months of free support and five rounds of changes", "Same-day replies on WhatsApp, a logo tidy-up and social banners"]],
+    ],
+    leaves: [],
+    note: "Nothing is held back. Tell us about anything the shop needs that is not listed, and it can be built.",
+    next: null,
+  },
+};

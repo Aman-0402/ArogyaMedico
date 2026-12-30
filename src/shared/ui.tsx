@@ -75,6 +75,18 @@ export function Avatar({ size = 96, coat = "#fff", skin = "#c58c63", bg = "#d9ef
 /** Phones and visitors who ask for less motion get no 3D or animation. */
 export const prefersReducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** True on wide screens with a mouse, WebGL and no wish for less motion. Everyone else gets drawings or numbers, never 3D. */
+export function use3D() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 900px) and (pointer: fine)").matches;
+    let gl = false;
+    try { gl = !!document.createElement("canvas").getContext("webgl2"); } catch { gl = false; }
+    setOn(wide && gl && !prefersReducedMotion());
+  }, []);
+  return on;
+}
+
 /** A bare localStorage wrapper that survives private mode. */
 export function store<T>(key: string, fallback: T) {
   return {

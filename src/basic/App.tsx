@@ -15,17 +15,20 @@
  */
 
 import { Baby, Bandage, Droplet, HeartPulse, Leaf, Menu, MessageCircle, Minus, Pill, Plus, Search, Sparkles, Thermometer, Truck, X, BadgeCheck, MapPin, Phone, FlaskConical } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { CATEGORIES, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, lastMonday, longDate, openStatus, orderMessage, rupees, searchStock, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
-import { Avatar, store, useNow, useRoute } from "../shared/ui";
+import PlanGuide, { Ribbon } from "../shared/PlanGuide";
+import { Avatar, store, use3D, useNow, useRoute } from "../shared/ui";
+
+const Strip3D = lazy(() => import("./Strip3D"));
 
 type Item = (typeof STOCK)[number];
 type Line = { id: number; qty: number };
 const cartStore = store<Line[]>("arogya-basic-cart", []);
-
 const ICON: Record<string, typeof Pill> = { tablets: Pill, syrups: FlaskConical, diabetes: Droplet, heart: HeartPulse, baby: Baby, firstaid: Bandage, skin: Sparkles, devices: Thermometer, wellness: Leaf };
 const PAGES = [["", "Home"], ["medicines", "Medicines"], ["order", "Order"], ["about", "About and rules"]] as const;
+
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`;
 
 export default function App() {
@@ -44,6 +47,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to the main part</a>
+      <Ribbon id="basic" />
       <header className="head">
         <div className="wrap head-in">
           <a className="brand" href="#/"><span className="logo" aria-hidden><Pill size={20} /></span>{SHOP.name}</a>
@@ -58,7 +62,8 @@ export default function App() {
         {page === "medicines" && <Medicines add={add} cart={cart} />}
         {page === "order" && <Order cart={cart} change={change} clear={() => setCart([])} />}
         {page === "about" && <About now={now} />}
-        {!["", "medicines", "order", "about"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
+        {page === "plan" && <PlanGuide id="basic" accent="#0d6b62" />}
+        {!["", "medicines", "order", "about", "plan"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
       </main>
       <Footer now={now} />
     </>
@@ -66,6 +71,7 @@ export default function App() {
 }
 
 function Home({ status, open }: { status: string; open: boolean }) {
+  const threeD = use3D();
   return (
     <>
       <section className="hero">
@@ -79,11 +85,14 @@ function Home({ status, open }: { status: string; open: boolean }) {
             </p>
             <p className={`pill ${open ? "open" : ""}`}><span className="dot" aria-hidden />{status}</p>
           </div>
+          <div className="hero-side">
+          {threeD && <Suspense fallback={null}><Strip3D /></Suspense>}
           <ul className="trust" aria-label="Why people trust us">
             <li><BadgeCheck aria-hidden /><span><b>Registered pharmacist</b>{COMPLIANCE.pharmacist.name}, {COMPLIANCE.pharmacist.degree}</span></li>
             <li><Pill aria-hidden /><span><b>Licensed shop</b>Licence {COMPLIANCE.licence.numbers[0]}</span></li>
             <li><Truck aria-hidden /><span><b>Home delivery</b>Within {SHOP.delivery.km} km, free above {rupees(SHOP.delivery.freeAbove)}</span></li>
           </ul>
+          </div>
         </div>
       </section>
       <section className="wrap pad">

@@ -30,8 +30,9 @@ const FIELDS = [
 // What each plan adds. true is included, false is not.
 const MATRIX: [string, boolean[]][] = [
   ["Every field above", [true, true, true, true]],
-  ["Several pages and a menu", [false, true, true, true]],
+  ["Several pages and a menu", [true, true, true, true]],
   ["Search and filter the stock list", [false, true, true, true]],
+  ["Small 3D model on the home page (wide screens)", [true, true, true, true]],
   ["Order or prescription photo on WhatsApp", [true, true, true, true]],
   ["Dashboard to update stock, orders and expiry", [false, false, true, true]],
   ["Supplier and invoice record, refill reminders", [false, false, true, true]],

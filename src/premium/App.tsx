@@ -18,6 +18,7 @@ import { ArrowUpDown, BadgeCheck, Menu, MessageCircle, MapPin, Phone, Search, X 
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { BRANCHES, CATEGORIES, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { alternatives, groupHours, lastMonday, longDate, openStatus, prices, rupees, searchStock, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
+import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { Avatar, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
 
 const Pills3D = lazy(() => import("./Pills3D"));
@@ -58,6 +59,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to the main part</a>
+      <Ribbon id="premium" />
       <header className="head">
         <div className="wrap head-in">
           <a className="brand" href="#/"><span className="mark" aria-hidden /> {SHOP.name}</a>
@@ -73,7 +75,8 @@ export default function App() {
         {page === "generic" && <Generic />}
         {page === "branches" && <Branches now={now} />}
         {page === "rules" && <Rules updated={updated} />}
-        {!["", "prices", "generic", "branches", "rules"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
+        {page === "plan" && <PlanGuide id="premium" accent="#7ee0c3" onAccent="#0a1424" />}
+        {!["", "prices", "generic", "branches", "rules", "plan"].includes(page) && <section className="wrap pad"><h1>Page not found</h1><a href="#/">Go to the home page</a></section>}
       </main>
       <footer className="foot">
         <div className="wrap">

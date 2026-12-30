@@ -16,10 +16,11 @@
 
 /* The page that shows the four plans side by side. Plain white and green: the four samples carry the style. */
 :root { --ink: #14221c; --muted: #4c5f56; --green: #0b7a4b; --line: #d3ddd7; --bg: #f7faf8; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
-* { box-sizing: border-box; } body { margin: 0; font-size: 1.0625rem; line-height: 1.6; } a { color: var(--green); text-underline-offset: 3px; }
+* { box-sizing: border-box; }
+@media (min-width: 1800px) { html { font-size: 112.5%; } } body { margin: 0; font-size: 1.0625rem; line-height: 1.6; } a { color: var(--green); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+.wrap { max-width: 1450px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
 .top { padding-block: 3.5rem 2rem; } h1 { font-size: clamp(2.3rem, 1.3rem + 4vw, 4rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -0.02em; } .lead { max-width: 62ch; color: var(--muted); font-size: 1.2rem; margin: 0; }
 h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.6rem; }
 .plans { list-style: none; margin: 1rem 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1rem; }
