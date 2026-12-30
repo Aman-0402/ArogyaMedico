@@ -29,7 +29,7 @@ h2 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 0.6rem; }
 .brand { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.5rem; font-weight: 800; font-size: 1.2rem; } .brand svg { width: 2.4rem; height: auto; rotate: -16deg; } .brand .l { fill: #ffd23f; stroke: #14221c; stroke-width: 4; } .brand .r { fill: #d62f66; stroke: #14221c; stroke-width: 4; }
 .plan { border: 2px solid var(--ink); }
 .starter { background: #ffd23f; } .starter .open { background: #b85400; } .starter .open:hover { background: #8f3f00; }
-.basic { background: #dff3d9; } .basic .open { background: #d4452a; } .basic .open:hover { background: #b9371f; }
+.basic { background: #dff3d9; } .basic .open { background: #c63c22; } .basic .open:hover { background: #b9371f; }
 .business { background: #1f4fd1; color: #fff; } .business .pages { color: #dbe5ff; } .business .open { background: #ffb02e; color: #1a1200; } .business .open:hover { background: #fff; }
 .premium { background: #2c1546; color: #fff; } .premium .pages { color: #dccbef; } .premium .open { background: #d62f66; } .premium .open:hover { background: #b82356; }
 .starter .pages, .basic .pages { color: var(--ink); }
