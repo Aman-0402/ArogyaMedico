@@ -94,6 +94,7 @@ export default function App() {
         <ul className="plans">
           {LOOKS.map((l) => (
             <li key={l.id} className={`plan ${l.id}`}>
+              <img className="plan-photo" src={`${import.meta.env.BASE_URL}photos/plan-${l.id}.webp`} alt={`A stock photo of a pharmacy, shown for the ${l.name} plan`} width={800} height={500} loading="lazy" decoding="async" />
               <h2>{l.name}</h2>
               <p className="price">{l.price}</p>
               <p>{l.blurb}</p>
