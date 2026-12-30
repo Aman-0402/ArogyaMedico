@@ -16,8 +16,9 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BRANCHES, CATEGORIES, COMPLIANCE, LOOKS, SHOP, STOCK } from "../src/shared/data.js";
-import { alternatives, expiryState, groupHours, istParts, lastMonday, longDate, openStatus, orderMessage, prices, searchStock, stockFreshness, validPhone } from "../src/shared/logic.js";
+import { BRANCHES, CATEGORIES, COMPLIANCE, LOOKS, PLAN_OFFER, SHOP, STOCK } from "../src/shared/data.js";
+import { DASHBOARD, NAV, SITEMAP } from "../src/shared/sitemap.js";
+import { alternatives, expiryState, groupHours, istParts, lastMonday, longDate, openStatus, orderMessage, prices, refillPlan, searchStock, stockFreshness, validPhone } from "../src/shared/logic.js";
 
 // 2026-12-30 is a Wednesday. 10:00 India time is 04:30 UTC.
 const wed10 = new Date("2026-12-30T04:30:00Z");
@@ -127,4 +128,42 @@ test("branches and plans are listed", () => {
   assert.equal(BRANCHES.length, 3);
   assert.deepEqual(LOOKS.map((l) => l.id), ["starter", "basic", "business", "premium"]);
   assert.deepEqual(LOOKS.map((l) => l.price), ["₹5,000", "₹12,000", "₹22,000", "₹35,000 and up"]);
+});
+
+test("each plan has the number of pages it promises", () => {
+  assert.equal(SITEMAP.starter.length, 5);
+  assert.equal(SITEMAP.basic.length, 12);
+  assert.ok(SITEMAP.business.length >= 15, "Business is 15 or more pages");
+  assert.equal(SITEMAP.business.length, 19);
+  assert.ok(SITEMAP.premium.length > SITEMAP.business.length, "Premium has more than Business");
+  assert.ok(DASHBOARD.business && DASHBOARD.premium && !DASHBOARD.basic && !DASHBOARD.starter, "dashboards sit on Business and Premium only");
+  for (const [id, pages] of Object.entries(SITEMAP)) assert.equal(new Set(pages.map((p) => p.id)).size, pages.length, `${id} has a repeated route`);
+});
+
+test("the look cards and the plan guide read the same page counts", () => {
+  for (const id of Object.keys(SITEMAP)) {
+    const look = LOOKS.find((l) => l.id === id);
+    assert.ok(look.pages.includes(String(SITEMAP[id].length)), `${id} card says ${look.pages}`);
+    const listed = PLAN_OFFER[id].pages.map((p) => p[1].replace("#/", ""));
+    for (const p of SITEMAP[id]) assert.ok(listed.includes(p.id), `${id} guide misses ${p.id}`);
+  }
+});
+
+test("every menu entry points to a real page of that plan", () => {
+  for (const [id, items] of Object.entries(NAV)) {
+    const known = new Set(SITEMAP[id].map((p) => p.id));
+    const used = items.flatMap((n) => (typeof n === "string" ? [n] : n.items));
+    for (const r of used) assert.ok(known.has(r), `${id} menu links to ${r}, which is not a page`);
+    for (const r of known) assert.ok(used.includes(r) || r === "", `${id} has a page, ${r}, that no menu reaches`);
+  }
+});
+
+test("the refill calculator says when to reorder", () => {
+  // 2 strips of 15 at 2 a day last 15 days: the last dose is 13 Jan, so the first day without tablets is 14 Jan. Reorder 3 days before that.
+  assert.deepEqual(refillPlan({ perStrip: 15, strips: 2, perDay: 2, from: "2026-12-30" }), { total: 30, days: 15, last: "2027-01-13", reorder: "2027-01-11" });
+  assert.equal(refillPlan({ perStrip: 15, strips: 0, perDay: 2, from: "2026-12-30" }), null);
+  assert.equal(refillPlan({ perStrip: 10, strips: 1, perDay: 0, from: "2026-12-30" }), null);
+  assert.equal(refillPlan({ perStrip: 10, strips: 1, perDay: 1, from: "30/12/2026" }), null);
+  // Never a reorder date before the start, even for a very short supply.
+  assert.equal(refillPlan({ perStrip: 2, strips: 1, perDay: 2, from: "2026-12-30" }).reorder, "2026-12-30");
 });

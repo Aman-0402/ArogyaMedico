@@ -25,6 +25,26 @@ export default defineConfig(({ command }) => ({
     recover(),
     react(),
     {
+      // Load the main text fonts at once, so the first paint does not reflow when they arrive.
+      name: "font-preload",
+      apply: "build",
+      transformIndexHtml: {
+        order: "post",
+        handler(_html: string, ctx: any) {
+          const tags: any[] = [];
+          for (const file of ctx.chunk?.viteMetadata?.importedCss ?? []) {
+            const asset = ctx.bundle?.[file];
+            const css = asset && "source" in asset ? String(asset.source) : "";
+            for (const m of css.matchAll(/url\(([^)]*-latin-[^)]*\.woff2)\)/g)) {
+              if (/latin-ext|mono/.test(m[1])) continue;
+              tags.push({ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", href: m[1].replace(/["']/g, ""), crossorigin: "" }, injectTo: "head" });
+            }
+          }
+          return tags;
+        },
+      },
+    },
+    {
       name: "csp",
       apply: "build",
       transformIndexHtml: () => [{

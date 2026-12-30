@@ -54,7 +54,7 @@ export default function Admin() {
           {TABS.map(([id, label, Icon]) => <a key={id} href={`#/admin${id ? `/${id}` : ""}`} aria-current={tab === id ? "page" : undefined}><Icon size={18} aria-hidden />{label}{id === "orders" && newOrders > 0 && <span className="count">{newOrders}</span>}</a>)}
           <button className="reset" onClick={() => confirm("Put back the sample data? Your changes in this browser will be lost.") && reset()}><RotateCcw size={18} aria-hidden />Reset demo data</button>
         </nav>
-        <section className="adm-main" aria-live="polite">
+        <main id="main" className="adm-main" aria-live="polite">
           {tab === "" && <Overview now={now} />}
           {tab === "how" && <HowItWorks />}
           {tab === "stock" && <StockTab />}
@@ -62,7 +62,7 @@ export default function Admin() {
           {tab === "expiry" && <ExpiryTab now={now} />}
           {tab === "suppliers" && <SuppliersTab />}
           {tab === "reminders" && <RemindersTab now={now} />}
-        </section>
+        </main>
       </div>
     </div>
   );
@@ -71,7 +71,7 @@ export default function Admin() {
 function Login({ onIn }: { onIn: () => void }) {
   const [u, setU] = useState(""); const [p, setP] = useState(""); const [bad, setBad] = useState(false);
   return (
-    <div className="login">
+    <main id="main" className="login">
       <form onSubmit={(e) => { e.preventDefault(); if (u.trim().toLowerCase() === "admin" && p === "arogya123") onIn(); else setBad(true); }}>
         <h1>Shop login</h1>
         <p className="note">For the sample: user <b>admin</b>, password <b>arogya123</b>. Everything you change stays in this browser only.</p>
@@ -81,7 +81,7 @@ function Login({ onIn }: { onIn: () => void }) {
         <button className="btn primary" type="submit">Log in</button>
         <a href="#/">Back to the shop site</a>
       </form>
-    </div>
+    </main>
   );
 }
 

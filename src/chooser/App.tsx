@@ -16,6 +16,7 @@
 
 import { Check, Minus } from "lucide-react";
 import { LOOKS, SHOP } from "../shared/data.js";
+import { SITEMAP } from "../shared/sitemap.js";
 
 const FIELDS = [
   "Pharmacy name and drug licence number",
@@ -27,18 +28,25 @@ const FIELDS = [
   "Rules on prescription medicines, no online payment, no controlled drugs",
 ];
 
-// What each plan adds. true is included, false is not.
-const MATRIX: [string, boolean[]][] = [
+// What each plan adds. true is included, false is not, text is a figure. Premium carries everything Business has;
+// its sample shows the group dashboard because that is what a three-branch shop needs.
+type Cell = boolean | string;
+const MATRIX: [string, Cell[]][] = [
   ["Every field above", [true, true, true, true]],
-  ["Several pages and a menu", [true, true, true, true]],
-  ["Search and filter the stock list", [false, true, true, true]],
+  ["Pages in the sample", [String(SITEMAP.starter.length), String(SITEMAP.basic.length), `${SITEMAP.business.length} and a dashboard`, `${SITEMAP.premium.length} and a group dashboard`]],
+  ["Weekly stock list by kind of medicine", [true, true, true, true]],
+  ["Counter notice with the site QR code", [true, true, true, true]],
   ["Small 3D model on the home page (wide screens)", [true, true, true, true]],
-  ["Order or prescription photo on WhatsApp", [true, true, true, true]],
-  ["Dashboard to update stock, orders and expiry", [false, false, true, true]],
-  ["Supplier and invoice record, refill reminders", [false, false, true, true]],
+  ["Search and filter the stock list", [false, true, true, true]],
+  ["Order list that opens WhatsApp, prescription photo", [false, true, true, true]],
+  ["Delivery check, refill calculator, tips and questions", [false, true, true, true]],
+  ["Care pages by condition, refill club, privacy and returns", [false, false, true, true]],
+  ["Working dashboard with charts and a phone preview", [false, false, true, true]],
+  ["Stock, orders, expiry watch, supplier record, refill reminders", [false, false, true, true]],
   ["Three branches, each with its own licence", [false, false, false, true]],
-  ["Hospital-style price table (PTR, PTC, MRP)", [false, false, false, true]],
-  ["Generic alternative finder", [false, false, false, true]],
+  ["Group dashboard, branch stock moves and reports", [false, false, false, true]],
+  ["Price table (PTR, PTC, MRP) and generic alternative finder", [false, false, false, true]],
+  ["Customer sign-in and order tracking", [false, false, false, true]],
   ["3D hero on wide screens", [false, false, false, true]],
 ];
 
@@ -77,7 +85,7 @@ export default function App() {
             <table>
               <thead><tr><th scope="col">Feature</th>{LOOKS.map((l) => <th key={l.id} scope="col">{l.name}<span>{l.price}</span></th>)}</tr></thead>
               <tbody>{MATRIX.map(([name, on]) => (
-                <tr key={name}><th scope="row">{name}</th>{on.map((v, i) => <td key={i}>{v ? <><Check size={18} aria-hidden /><span className="sr">Included</span></> : <><Minus size={18} aria-hidden /><span className="sr">Not included</span></>}</td>)}</tr>
+                <tr key={name}><th scope="row">{name}</th>{on.map((v, i) => <td key={i}>{typeof v === "string" ? v : v ? <><Check size={18} aria-hidden /><span className="sr">Included</span></> : <><Minus size={18} aria-hidden /><span className="sr">Not included</span></>}</td>)}</tr>
               ))}</tbody>
             </table>
           </div>

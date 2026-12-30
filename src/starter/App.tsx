@@ -25,9 +25,9 @@ const Bottle3D = lazy(() => import("./Bottle3D"));
 
 const wa = whatsappUrl(SHOP.phone, `Hello ${SHOP.name}, I would like to order medicines. I will send the list in this chat.`);
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`;
-const PAGES = [["", "Home"], ["medicines", "Medicines"], ["shop", "Shop and contact"]] as const;
+const PAGES = [["", "Home"], ["medicines", "Medicines"], ["licence", "Licence"], ["visit", "Visit and order"], ["notice", "Counter notice"]] as const;
 const phone = `${SHOP.phone.slice(0, 5)} ${SHOP.phone.slice(5)}`;
-const TITLES: Record<string, string> = { "": "Home", medicines: "Medicines", shop: "Shop and contact", plan: "What the Starter plan includes" };
+const TITLES: Record<string, string> = { "": "Home", medicines: "Medicines", licence: "Licence and pharmacist", visit: "Visit and order", notice: "Counter notice", plan: "What the Starter plan includes" };
 
 /** The drawn bottle for phones and for the moment before 3D loads. */
 function BottleArt() {
@@ -91,9 +91,8 @@ function Opening() {
   const done = () => { try { sessionStorage.setItem(KEY, "1"); } catch { /* private mode: it will show again */ } setShow(false); };
   useEffect(() => {
     if (!show) return;
-    document.documentElement.classList.add("intro");
-    const id = setTimeout(done, 2600);
-    return () => { clearTimeout(id); document.documentElement.classList.remove("intro"); };
+    const id = setTimeout(done, 2800);
+    return () => clearTimeout(id);
   }, [show]);
   if (!show) return null;
   return (
@@ -150,10 +149,10 @@ function Home({ status, updated, threeD }: { status: { open: boolean; text: stri
       <section className="wrap notice" aria-labelledby="notice-h">
         <h2 id="notice-h">Shown here because the rule asks us to</h2>
         <dl>
-          <div><dt>Drug licence</dt><dd className="mono">{licence.numbers.map((n) => <span key={n}>{n}</span>)}</dd></div>
+          <div><dt>Drug licence</dt><dd className="mono">{licence.numbers.map((n) => <span key={n}>{n}</span>)}<a href="#/licence">Licence and pharmacist <ArrowRight size={16} aria-hidden /></a></dd></div>
           <div><dt>Pharmacist</dt><dd>{pharmacist.name}, {pharmacist.degree}<span className="mono">Reg. {pharmacist.number}</span></dd></div>
           <div><dt>Stock list updated</dt><dd>{updated}<a href="#/medicines">See the list <ArrowRight size={16} aria-hidden /></a></dd></div>
-          <div><dt>At our counter</dt><dd>A QR code opens this site<a href="#/shop">Print the notice <ArrowRight size={16} aria-hidden /></a></dd></div>
+          <div><dt>At our counter</dt><dd>A QR code opens this site<a href="#/notice">Print the notice <ArrowRight size={16} aria-hidden /></a></dd></div>
         </dl>
       </section>
 
@@ -171,29 +170,13 @@ function Home({ status, updated, threeD }: { status: { open: boolean; text: stri
         <StockTable rows={preview} label="Some of this week's stock" />
       </section>
 
-      <section id="licence" className="wrap two" aria-labelledby="licence-h">
-        <div className="cert">
-          <h2 id="licence-h">Licence</h2>
-          <dl>
-            <div><dt>Pharmacy name</dt><dd>{SHOP.name}</dd></div>
-            <div><dt>Drug licence</dt><dd>{licence.forms}</dd></div>
-            <div><dt>Licence numbers</dt><dd className="mono">{licence.numbers.join(" and ")}</dd></div>
-            <div><dt>Licence holder</dt><dd>{licence.holder}</dd></div>
-            <div><dt>Address of the licensed premises</dt><dd>{licence.holderAddress}</dd></div>
-            <div><dt>Retention</dt><dd>{licence.retention}</dd></div>
-          </dl>
+      <section className="wrap visit-strip" aria-labelledby="come-h">
+        <div>
+          <h2 id="come-h">Come in, call or send a message</h2>
+          <p>{SHOP.address}</p>
+          <p className={`status ${status.open ? "is-open" : ""}`}><span className="dot" aria-hidden />{status.text}</p>
         </div>
-        <aside className="badge" aria-label="Pharmacist">
-          <div className="badge-top"><span className="cross" aria-hidden>+</span>Registered pharmacist</div>
-          <div className="badge-body">
-            <Avatar size={120} bg="#e5f2ea" />
-            <p className="who">{pharmacist.name}, {pharmacist.degree}</p>
-            <p>{pharmacist.council}</p>
-            <p className="mono">Reg. {pharmacist.number}</p>
-            <p className="fine">{pharmacist.note}</p>
-          </div>
-        </aside>
-        <p className="fine span">{COMPLIANCE.sample}</p>
+        <p className="actions"><a className="btn solid" href="#/visit">Hours and delivery <ArrowRight size={18} aria-hidden /></a><a className="btn" href="#/licence">See our licence</a></p>
       </section>
     </>
   );
@@ -232,39 +215,89 @@ function Medicines({ updated }: { updated: string }) {
   );
 }
 
-function Shop({ now }: { now: Date }) {
+function Licence() {
+  const { licence, pharmacist } = COMPLIANCE;
+  return (
+    <div className="wrap page">
+      <header className="page-head"><h1>Licence and pharmacist</h1><p className="lede">What the rule asks every chemist to show the public, in one place and in plain words.</p></header>
+      <div className="two">
+        <section className="cert" aria-labelledby="licence-h">
+          <h2 id="licence-h">Drug licence</h2>
+          <dl>
+            <div><dt>Pharmacy name</dt><dd>{SHOP.name}</dd></div>
+            <div><dt>Drug licence</dt><dd>{licence.forms}</dd></div>
+            <div><dt>Licence numbers</dt><dd className="mono">{licence.numbers.join(" and ")}</dd></div>
+            <div><dt>Licence holder</dt><dd>{licence.holder}</dd></div>
+            <div><dt>Address of the licensed premises</dt><dd>{licence.holderAddress}</dd></div>
+            <div><dt>Retention</dt><dd>{licence.retention}</dd></div>
+          </dl>
+        </section>
+        <aside className="badge" aria-label="Pharmacist">
+          <div className="badge-top"><span className="cross" aria-hidden>+</span>Registered pharmacist</div>
+          <div className="badge-body">
+            <Avatar size={120} bg="#e5f2ea" />
+            <p className="who">{pharmacist.name}, {pharmacist.degree}</p>
+            <p>{pharmacist.council}</p>
+            <p className="mono">Reg. {pharmacist.number}</p>
+            <p className="fine">{pharmacist.note}</p>
+          </div>
+        </aside>
+      </div>
+      <section aria-labelledby="rules-h" className="rules-box">
+        <h2 id="rules-h">Rules we follow</h2>
+        <ul>{RULES.map((r) => <li key={r}><Check size={18} aria-hidden />{r}</li>)}</ul>
+      </section>
+      <p className="fine">{COMPLIANCE.sample}</p>
+    </div>
+  );
+}
+
+function Visit({ now }: { now: Date }) {
   const status = openStatus(SHOP.hours, now);
   const today = istParts(now).day;
+  return (
+    <div className="wrap page">
+      <header className="page-head"><h1>Visit and order</h1><p className="lede">{SHOP.address}</p></header>
+      <div className="shop-grid">
+        <section aria-labelledby="hours-h">
+          <h2 id="hours-h">Opening hours</h2>
+          <p className={`status ${status.open ? "is-open" : ""}`}><span className="dot" aria-hidden />{status.text}</p>
+          <table className="hours"><tbody>{groupHours(SHOP.hours).map((g) => (
+            <tr key={g.label} className={g.days.includes(today) ? "today" : ""}><th scope="row">{g.label}{g.days.includes(today) && <span> (today)</span>}</th><td>{g.text}</td></tr>
+          ))}</tbody></table>
+          <h3>Home delivery</h3>
+          <p>Within {SHOP.delivery.km} km, free above {rupees(SHOP.delivery.freeAbove)}. We deliver to {SHOP.delivery.areas.join(", ")}.</p>
+        </section>
+        <section aria-labelledby="reach-h">
+          <h2 id="reach-h">Reach us</h2>
+          <p className="actions">
+            <a className="btn solid" href={`tel:+91${SHOP.phone}`}><Phone size={18} aria-hidden />Call {phone}</a>
+            <a className="btn" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Order on WhatsApp</a>
+            <a className="btn" href={maps} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Directions</a>
+          </p>
+          <h3>How an order goes</h3>
+          <ol className="order-steps">
+            <li>Send your list, or a photo of the prescription, on WhatsApp.</li>
+            <li>We reply with what is in stock and the price.</li>
+            <li>Collect from the shop or wait at home. Pay at the shop or at your door.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function Notice() {
   const counterUrl = new URL("./", location.href).href;
   return (
     <>
       <div className="wrap page noprint">
-        <header className="page-head"><h1>Shop and contact</h1><p className="lede">{SHOP.address}</p></header>
-        <div className="shop-grid">
-          <section aria-labelledby="hours-h">
-            <h2 id="hours-h">Opening hours</h2>
-            <p className={`status ${status.open ? "is-open" : ""}`}><span className="dot" aria-hidden />{status.text}</p>
-            <table className="hours"><tbody>{groupHours(SHOP.hours).map((g) => (
-              <tr key={g.label} className={g.days.includes(today) ? "today" : ""}><th scope="row">{g.label}{g.days.includes(today) && <span> (today)</span>}</th><td>{g.text}</td></tr>
-            ))}</tbody></table>
-            <p className="actions">
-              <a className="btn solid" href={`tel:+91${SHOP.phone}`}><Phone size={18} aria-hidden />Call {phone}</a>
-              <a className="btn" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Order on WhatsApp</a>
-              <a className="btn" href={maps} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Directions</a>
-            </p>
-            <h3>Delivery</h3>
-            <p>Within {SHOP.delivery.km} km, free above {rupees(SHOP.delivery.freeAbove)}. We deliver to {SHOP.delivery.areas.join(", ")}.</p>
-          </section>
-          <section aria-labelledby="counter-h" className="counter">
-            <h2 id="counter-h">Counter notice</h2>
-            <p>Print this and keep it at the billing counter. A customer scans the code to open this site on their phone.</p>
-            <div className="counter-card"><QrCode text={counterUrl} size={176} dark="#12231c" label="QR code that opens this website" /><div><p className="who">{SHOP.name}</p><p className="mono small">{counterUrl}</p></div></div>
-            <button type="button" className="btn solid" onClick={() => print()}><Printer size={18} aria-hidden />Print the notice</button>
-          </section>
-        </div>
-        <section aria-labelledby="rules-h" className="rules-box">
-          <h2 id="rules-h">Rules we follow</h2>
-          <ul>{RULES.map((r) => <li key={r}><Check size={18} aria-hidden />{r}</li>)}</ul>
+        <header className="page-head"><h1>Counter notice</h1><p className="lede">One sheet for the billing counter. A customer scans the code and this site opens on their phone.</p></header>
+        <section aria-labelledby="counter-h" className="counter">
+          <h2 id="counter-h">Print and keep at the counter</h2>
+          <p>The sheet carries the site address, the licence numbers and the pharmacist's name, so a customer can check them without asking.</p>
+          <div className="counter-card"><QrCode text={counterUrl} size={176} dark="#12231c" label="QR code that opens this website" /><div><p className="who">{SHOP.name}</p><p className="mono small">{counterUrl}</p></div></div>
+          <button type="button" className="btn solid" onClick={() => print()}><Printer size={18} aria-hidden />Print the notice</button>
         </section>
       </div>
       <div className="print-notice" aria-hidden>
@@ -317,9 +350,11 @@ export default function App() {
       <main id="main" tabIndex={-1} ref={main}>
         {page === "" && <Home status={status} updated={updated} threeD={threeD} />}
         {page === "medicines" && <Medicines updated={updated} />}
-        {page === "shop" && <Shop now={now} />}
+        {page === "licence" && <Licence />}
+        {page === "visit" && <Visit now={now} />}
+        {page === "notice" && <Notice />}
         {page === "plan" && <PlanGuide id="starter" accent="#0b7a4b" />}
-        {!["", "medicines", "shop", "plan"].includes(page) && <section className="wrap page"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
+        {!["", "medicines", "licence", "visit", "notice", "plan"].includes(page) && <section className="wrap page"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
       </main>
 
       <footer className="foot noprint">

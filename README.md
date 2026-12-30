@@ -12,10 +12,12 @@ A frontend-only sample website for chemists and medical stores, shown to shop ow
 
 | Plan | Link | What it is |
 |---|---|---|
-| Starter, ₹5,000 | `/starter/` | One page that looks like a notice sheet: licence and pharmacist, the weekly stock list, a counter QR code that prints, WhatsApp order |
-| Basic, ₹12,000 | `/basic/` | A friendly shop site in four pages: search the stock list, browse by kind, an order with a prescription note, about and rules |
-| Business, ₹22,000 | `/business/` | The shop site plus a working dashboard (`#/admin`, user admin, password arogya123): stock, orders, expiry watch, supplier and invoice record, refill reminders. Data is kept in the browser |
-| Premium, ₹35,000 and up | `/premium/` | Three branches each with its own licence, a hospital-style price table (PTR, PTC, MRP), a generic alternative finder and a 3D hero on wide screens |
+| Starter, ₹5,000 | `/starter/` | Five pages: home, medicines, licence and pharmacist, visit and order, and a printable counter notice with a QR code. A small 3D bottle on wide screens |
+| Basic, ₹12,000 | `/basic/` | Twelve pages: search the stock list, an order list that opens WhatsApp, prescription, delivery, counter services, refill calculator, tips, questions, about, rules and contact |
+| Business, ₹22,000 | `/business/` | Nineteen pages (care pages by condition, a refill club, privacy and returns added) and a working dashboard at `#/admin` (user admin, password arogya123): today's numbers in charts, stock, orders, expiry watch, supplier record, refill reminders, a phone preview and a how-it-works guide. Data is kept in the browser |
+| Premium, ₹35,000 and up | `/premium/` | Twenty-three pages with three branches each with its own licence, a price table (PTR, PTC, MRP), a generic alternative finder, customer sign-in, order tracking, 3D pills, and a group dashboard at `#/dashboard` (all branches, stock moves, reports, phone view) |
+
+Each plan has a "What this plan includes" page (`#/plan`) that lists every page and what is left out. Page lists come from one file, `src/shared/sitemap.js`.
 
 ## The Uttar Pradesh rule
 

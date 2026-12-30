@@ -50,13 +50,13 @@ export default function Dashboard() {
         <nav aria-label="Dashboard sections" className="gd-nav">
           {TABS.map(([id, label, Icon]) => <a key={id} href={`#/dashboard${id ? `/${id}` : ""}`} aria-current={tab === id ? "page" : undefined}><Icon size={18} aria-hidden />{label}</a>)}
         </nav>
-        <section className="gd-main" aria-live="polite">
+        <main id="main" className="gd-main" aria-live="polite">
           {tab === "" && <Overview now={now} />}
           {tab === "branches" && <BranchesTab now={now} />}
           {tab === "orders" && <OrdersTab />}
           {tab === "reports" && <ReportsTab now={now} />}
           {tab === "how" && <How />}
-        </section>
+        </main>
       </div>
     </div>
   );

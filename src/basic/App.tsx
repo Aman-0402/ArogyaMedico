@@ -148,6 +148,7 @@ function Medicines({ add, cart }: { add: (id: number) => void; cart: Line[] }) {
       </div>
       <p className="note" role="status">{list.length} {list.length === 1 ? "medicine" : "medicines"} shown. Stock list updated {longDate(lastMonday())}.</p>
       {list.length === 0 && <p className="empty">Nothing matches. Try the generic name, such as paracetamol, or ask us on WhatsApp.</p>}
+      <h2 className="sr">Medicines</h2>
       <ul className="cards">
         {list.map((i: Item) => {
           const inCart = cart.find((l) => l.id === i.id)?.qty ?? 0;

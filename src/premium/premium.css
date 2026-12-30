@@ -28,7 +28,7 @@ h1, h2, h3 { font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
 h1 { font-size: clamp(2.3rem, 1.2rem + 4.2vw, 4.4rem); margin: 0 0 1rem; } h2 { font-size: 1.6rem; margin: 0 0 0.7rem; } h3 { font-size: 1.3rem; margin: 0 0 0.4rem; }
 .lead { color: var(--muted); font-size: 1.2rem; max-width: 56ch; } .fine, .note { color: var(--muted); }
 
-.head { position: sticky; top: 0; z-index: 10; background: rgb(10 20 36 / 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.head { position: sticky; top: 0; z-index: 10; background: #0a1424; border-bottom: 1px solid var(--line); }
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: "Bricolage Grotesque Variable", sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
 .mark { width: 1.9rem; height: 0.95rem; border-radius: 99px; background: linear-gradient(90deg, #f4f7fb 50%, var(--coral) 50%); rotate: -30deg; }
