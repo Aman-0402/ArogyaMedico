@@ -18,6 +18,7 @@ import { type MouseEvent, useEffect, useState } from "react";
 import { Check, Minus } from "lucide-react";
 import { LOOKS, SHOP } from "../shared/data.js";
 import { SITEMAP } from "../shared/sitemap.js";
+import { Bar } from "./Bar";
 
 const FIELDS = [
   "Pharmacy name and drug licence number",
@@ -79,6 +80,9 @@ function Splash({ name, tag }: { name: string; tag?: string }) {
   );
 }
 
+const PORTFOLIO = "https://aman-0402.github.io/freelancer/";
+const START = `${PORTFOLIO}work/arogya-medico/start/`;
+
 const warmed = new Set<string>();
 /** Asks the browser to fetch a plan site in the background once the visitor reaches for its button, so it opens sooner. Same site only. */
 function warm(url: string) {
@@ -120,7 +124,7 @@ export default function App() {
         </div>
       </header>
       <main className="wrap">
-        <ul className="plans">
+        <ul className="plans" id="plans" tabIndex={-1}>
           {LOOKS.map((l) => (
             <li key={l.id} className={`plan kit-card ${l.id}`}>
               <img className="plan-photo" src={`${import.meta.env.BASE_URL}photos/plan-${l.id}.webp`} alt={`A stock photo of a pharmacy, shown for the ${l.name} plan`} width={800} height={500} loading="lazy" decoding="async" />
@@ -133,13 +137,13 @@ export default function App() {
           ))}
         </ul>
 
-        <section aria-labelledby="rule-h" className="rule">
+        <section aria-labelledby="rule-h" className="rule" id="rule" tabIndex={-1}>
           <h2 id="rule-h">What the regulator asks every pharmacy website to show</h2>
           <p>From the Uttar Pradesh Food Safety and Drug Administration's directive for retail pharmacies (October 2026, from secondary reports; a real shop should read the order itself).</p>
           <ul>{FIELDS.map((f) => <li key={f}><Check size={18} aria-hidden />{f}</li>)}</ul>
         </section>
 
-        <section aria-labelledby="cmp-h" className="cmp">
+        <section aria-labelledby="cmp-h" className="cmp" id="cmp" tabIndex={-1}>
           <h2 id="cmp-h">What each plan includes</h2>
           <div className="scroll" tabIndex={0} role="region" aria-label="Plan comparison">
             <table>
@@ -152,6 +156,7 @@ export default function App() {
           <p className="fine">Prices are the sample plan prices. Domain and hosting are extra. See the full plans on the <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">start page</a>.</p>
         </section>
       </main>
+      <Bar plans={LOOKS} start={START} home={PORTFOLIO} open={open} warm={warm} />
       <footer className="foot"><div className="wrap"><p>This is a sample website. The shop, people, numbers and prices are made up. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/">portfolio</a>.</p><p>On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.</p></div></footer>
     </>
   );
