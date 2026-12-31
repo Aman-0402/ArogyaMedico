@@ -14,7 +14,7 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { Check, Minus } from "lucide-react";
 import { LOOKS, SHOP } from "../shared/data.js";
 import { SITEMAP } from "../shared/sitemap.js";
@@ -79,9 +79,38 @@ function Splash({ name, tag }: { name: string; tag?: string }) {
   );
 }
 
+const warmed = new Set<string>();
+/** Asks the browser to fetch a plan site in the background once the visitor reaches for its button, so it opens sooner. Same site only. */
+function warm(url: string) {
+  if (warmed.has(url)) return;
+  warmed.add(url);
+  try { if (new URL(url, location.href).origin !== location.origin) return; } catch { return; }
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = url;
+  document.head.append(link);
+}
+
 export default function App() {
+  const [leaving, setLeaving] = useState(false);
+  // Coming back with the Back button can restore this page as it was left, with the curtain down.
+  useEffect(() => {
+    const back = (e: PageTransitionEvent) => { if (e.persisted) setLeaving(false); };
+    addEventListener("pageshow", back);
+    return () => removeEventListener("pageshow", back);
+  }, []);
+  /** A plan opens as a new page: the curtain closes over this one, then the site loads. Skipped for reduced motion and for new-tab clicks. */
+  const open = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    const url = e.currentTarget.href;
+    setLeaving(true);
+    setTimeout(() => { location.href = url; }, 270);
+  };
   return (
     <>
+      <div className={leaving ? "curtain go" : "curtain"} aria-hidden />
       <Splash name={SHOP.name} tag={SHOP.tagline} />
       <header className="top">
         <div className="wrap">
@@ -99,7 +128,7 @@ export default function App() {
               <p className="price">{l.price}</p>
               <p>{l.blurb}</p>
               <p className="pages">{l.pages}</p>
-              <a className="open stretch" href={l.url}>Open {l.name}</a>
+              <a className="open stretch" href={l.url} onClick={open} onPointerEnter={() => warm(l.url)} onFocus={() => warm(l.url)} onTouchStart={() => warm(l.url)}>Open {l.name}</a>
             </li>
           ))}
         </ul>
