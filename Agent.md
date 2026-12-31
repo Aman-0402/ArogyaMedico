@@ -35,6 +35,7 @@ The plan chooser for Arogya Medico, a frontend-only sample website for chemists 
 - 2026-12-30: first version, four looks in one repository.
 - 2026-12-30: plans re-cut (5, 12, 19 and 23 pages, dashboards on Business and Premium), then each plan moved into its own repository and site. This repository became the chooser; the old plan addresses forward.
 - 2026-12-31: plan cards on the chooser start with a Pexels stock photo (`public/photos/plan-<id>.webp`, 800x500, credits in `PHOTOS.md`). Rule for all five repos: photos are free-licence Pexels stand-ins, cropped and resized to webp, credited in `PHOTOS.md`, with no brand name or logo readable (check name badges and shop signs at 2x), people matched to the sample names, and the footer says the photos are stock images.
+- 2026-12-31: each plan card opens its site as a whole (`kit-card` and `stretch`), and the 3D row of the comparison table says what the samples show: Business has no 3D on its home page any more (the owner found it unnecessary for a pharmacy).
 
 ## Copyright header
 

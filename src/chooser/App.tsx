@@ -37,7 +37,7 @@ const MATRIX: [string, Cell[]][] = [
   ["Pages in the sample", [String(SITEMAP.starter.length), String(SITEMAP.basic.length), `${SITEMAP.business.length} and a dashboard`, `${SITEMAP.premium.length} and a group dashboard`]],
   ["Weekly stock list by kind of medicine", [true, true, true, true]],
   ["Counter notice with the site QR code", [true, true, true, true]],
-  ["Small 3D model on the home page (wide screens)", [true, true, true, true]],
+  ["Small 3D model on the home page (a lighter one on phones)", [true, true, false, true]],
   ["Search and filter the stock list", [false, true, true, true]],
   ["Order list that opens WhatsApp, prescription photo", [false, true, true, true]],
   ["Delivery check, refill calculator, tips and questions", [false, true, true, true]],
@@ -48,7 +48,7 @@ const MATRIX: [string, Cell[]][] = [
   ["Group dashboard, branch stock moves and reports", [false, false, false, true]],
   ["Price table (PTR, PTC, MRP) and generic alternative finder", [false, false, false, true]],
   ["Customer sign-in and order tracking", [false, false, false, true]],
-  ["3D hero on wide screens", [false, false, false, true]],
+  ["3D pills filling the home page hero", [false, false, false, true]],
 ];
 
 /** The opening: a capsule closes, then the name. Once per visit, about two seconds, skippable. */
@@ -93,13 +93,13 @@ export default function App() {
       <main className="wrap">
         <ul className="plans">
           {LOOKS.map((l) => (
-            <li key={l.id} className={`plan ${l.id}`}>
+            <li key={l.id} className={`plan kit-card ${l.id}`}>
               <img className="plan-photo" src={`${import.meta.env.BASE_URL}photos/plan-${l.id}.webp`} alt={`A stock photo of a pharmacy, shown for the ${l.name} plan`} width={800} height={500} loading="lazy" decoding="async" />
               <h2>{l.name}</h2>
               <p className="price">{l.price}</p>
               <p>{l.blurb}</p>
               <p className="pages">{l.pages}</p>
-              <a className="open" href={l.url}>Open {l.name}</a>
+              <a className="open stretch" href={l.url}>Open {l.name}</a>
             </li>
           ))}
         </ul>
