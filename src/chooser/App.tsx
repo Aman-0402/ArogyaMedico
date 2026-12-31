@@ -123,7 +123,7 @@ export default function App() {
           <p className="fine">Prices are the sample plan prices. Domain and hosting are extra. See the full plans on the <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">start page</a>.</p>
         </section>
       </main>
-      <footer className="foot"><div className="wrap"><p>This is a sample website. The shop, people, numbers and prices are made up. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/">portfolio</a>.</p></div></footer>
+      <footer className="foot"><div className="wrap"><p>This is a sample website. The shop, people, numbers and prices are made up. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/">portfolio</a>.</p><p>On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.</p></div></footer>
     </>
   );
 }

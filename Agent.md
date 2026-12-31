@@ -18,6 +18,7 @@ The plan chooser for Arogya Medico, a frontend-only sample website for chemists 
 - Format with `npx prettier --no-semi --single-quote --print-width 140` only on files you changed.
 - Run `npm test`, `npm run check`, `npm run build` before each push. Preview needs `npx vite preview --base /ArogyaMedico/`.
 - `src/shared/data.js`, `sitemap.js` and `logic.js` are copies of the files in the four plan repositories. A price, page count or plan text change must be made in all five, then the freelancer repo's `packages.ts` and the `business` repo's messages must match.
+- The footer ends with the domain line: "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours." (same meaning as `DOMAIN_NOTE` in the freelancer repo's `src/content/packages.ts`; owner's words, 2026-12-31). Keep it in the footer of every page and in any new demo built from this one.
 
 ## Map
 
